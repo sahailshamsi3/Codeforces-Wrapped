@@ -5,6 +5,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Codeforces Wrapped</title>
+    <link rel="icon" type="image/svg+xml" href="favicon.svg" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -30,6 +31,15 @@
         <h1>Codeforces Wrapped</h1>
         <p>Pick a period, see your strengths and weak spots, and get a practice plan with problems to solve next.</p>
     </header>
+
+    <div class="mode-switcher" role="tablist" aria-label="Experience mode">
+        <button type="button" id="wrappedAppBtn" class="mode-btn active" onclick="setAppMode('wrapped')">
+            <span class="mode-icon">✦</span> Wrapped
+        </button>
+        <button type="button" id="roadmapAppBtn" class="mode-btn" onclick="setAppMode('roadmap')">
+            <span class="mode-icon">✓</span> Roadmap
+        </button>
+    </div>
 
     <div class="search-shell">
         <div class="search-row">
@@ -110,6 +120,8 @@
         <div id="bentoView"></div>
     </section>
 
+    <section id="roadmapView"></section>
+
     <!-- Scripts: order matters (all share one global scope) -->
     <script src="js/config.js"></script>
     <script src="js/utils.js"></script>
@@ -119,6 +131,7 @@
     <script src="js/cards.js"></script>
     <script src="js/render.js"></script>
     <script src="js/poster.js"></script>
+    <script src="js/roadmap.js"></script>
     <script src="js/main.js"></script>
 </body>
 

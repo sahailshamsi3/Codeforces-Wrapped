@@ -35,6 +35,7 @@ async function getWrap() {
     $("goBtn").disabled = true;
     $("goBtn").textContent = "Loading...";
     $("wrap").style.display = "none";
+    $("roadmapView").style.display = "none";
     $("loader").style.display = "block";
 
     try {
@@ -52,13 +53,21 @@ async function getWrap() {
         }
 
         if (myRun !== runId) return;
-        const ok = buildExperience(main, rival);
-        if (!ok) return;
+        lastBundle = main;
 
         const url = new URL(location.href);
         url.searchParams.set("handle", main.info.handle);
         url.searchParams.set("range", rangeDays);
+        url.searchParams.set("mode", appMode);
         history.replaceState(null, "", url);
+
+        if (appMode === "roadmap") {
+            renderRoadmap(main);
+            return;
+        }
+
+        const ok = buildExperience(main, rival);
+        if (!ok) return;
 
         // Background: build the practice plan and add the card when ready
         getRecommendations(main.subs, main.info).then(recs => {
@@ -87,6 +96,6 @@ async function getWrap() {
         $("loader").style.display = "none";
         $("loaderText").textContent = "Fetching Codeforces profile & submissions...";
         $("goBtn").disabled = false;
-        $("goBtn").textContent = "Show my wrap";
+        $("goBtn").textContent = appMode === "roadmap" ? "Show roadmap" : "Show my wrap";
     }
 }

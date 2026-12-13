@@ -35,3 +35,8 @@ const bundleCache = {};
 let recPools = { weak: [], level: [], explore: [] };
 let recPick = { weak: [], level: [], explore: [] };
 let recTab = "weak";
+
+// App mode: "wrapped" or "roadmap"
+let appMode = "wrapped";
+let lastBundle = null;
+let roadmapFilter = "all";

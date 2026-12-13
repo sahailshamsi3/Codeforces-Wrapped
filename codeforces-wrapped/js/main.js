@@ -30,13 +30,18 @@ $("rangeSeg").addEventListener("click", e => {
     if ($("handle").value.trim() && $("wrap").style.display !== "none") getWrap();
 });
 
-// Read ?range= and ?handle= from the URL
-const urlRange = new URLSearchParams(location.search).get("range");
+// Read ?range=, ?mode=, and ?handle= from the URL
+const urlParams = new URLSearchParams(location.search);
+const urlRange = urlParams.get("range");
 if (urlRange !== null && [0, 30, 60, 90].includes(+urlRange)) {
     rangeDays = +urlRange;
     syncRangeButtons();
 }
-const initialHandle = new URLSearchParams(location.search).get("handle");
+const urlMode = urlParams.get("mode");
+if (urlMode === "roadmap" || urlMode === "wrapped") {
+    setAppMode(urlMode);
+}
+const initialHandle = urlParams.get("handle");
 if (initialHandle) {
     $("handle").value = initialHandle;
     getWrap();
