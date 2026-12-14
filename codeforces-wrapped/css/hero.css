@@ -144,6 +144,10 @@ html {
 }
 
 .hero-cta-primary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
     background: #f8fafc;
     color: #070b14;
     padding: 14px 28px;

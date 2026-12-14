@@ -1,0 +1,255 @@
+=====================================================================
+ CODEFORCES TOPIC-WISE PROBLEM LIST  (ascending rating inside each topic)
+=====================================================================
+Format:  [approx rating]  ContestID+Letter  -  Name
+Link  :  https://codeforces.com/problemset/problem/<ContestID>/<Letter>
+
+NOTES
+- These are classic, logic-building problems (not random ones).
+- Ratings are approximate (written from memory). Open the problem page
+  to confirm the exact rating.
+- Where I list only a few problems (or none), use the tag-filter link
+  given under that topic and pick problems sorted by rating.
+- Rule: solve in order, think 30-40 min, then read editorial, then
+  re-solve after a few days.
+
+=====================================================================
+ CORE TECHNIQUES
+=====================================================================
+
+--- IMPLEMENTATION ---  (tag: https://codeforces.com/problemset?tags=implementation)
+[800]   4A     - Watermelon
+[800]   71A    - Way Too Long Words
+[800]   231A   - Team
+[800]   282A   - Bit++
+[800]   266A   - Stones on the Table
+[800]   677A   - Vanya and Fence
+[800]   1520A  - Do Not Be Distracted!
+[900]   580A   - Kefa and First Steps
+[1000]  118A   - String Task
+[1000]  1352D  - Alice, Bob and Candies
+[1100]  1409B  - Minimum Product
+[1200]  1352C  - K-th Not Divisible by n
+[1300]  1360E  - Polygon
+
+--- BRUTE FORCE ---  (tag: https://codeforces.com/problemset?tags=brute+force)
+[800]   546A   - Soldier and Bananas
+[800]   467A   - George and Accommodation
+[900]   337A   - Puzzles
+[1000]  1141A  - Game 23
+[1300]  1360E  - Polygon
+[1500]  1352E  - Special Elements
+[1500]  550A   - Two Substrings
+[1500]  1167B  - Lost Numbers
+
+--- GREEDY ---  (tag: https://codeforces.com/problemset?tags=greedy)
+[800]   1472B  - Fair Division
+[800]   1399B  - Gifts Fixing
+[900]   1374B  - Multiply by 2, divide by 6
+[1000]  1374C  - Move Brackets
+[1000]  1427A  - Avoiding Zero
+[1100]  1360C  - Similar Pairs
+[1200]  1409C  - Yet Another Array Restoration
+[1200]  1399C  - Boats Competition
+[1300]  1285B  - Just Eat It!
+[1400]  1409D  - Decrease the Sum of Digits
+[1500]  1399D  - Binary String To Subsequences
+
+--- SORTINGS ---  (tag: https://codeforces.com/problemset?tags=sortings)
+[800]   1360B  - Honest Coach
+[900]   160A   - Twins
+[1200]  492B   - Vanya and Lanterns
+[1200]  1472D  - Even-Odd Game
+[1200]  1311B  - WeirdSort
+[1500]  276C   - Little Girl and Maximum Sum
+[1700]  1000C  - Covered Points Count
+
+--- TWO POINTERS ---  (tag: https://codeforces.com/problemset?tags=two+pointers)
+[1000]  1352D  - Alice, Bob and Candies
+[1400]  279B   - Books
+[1700]  602B   - Approximating a Constant Range
+[1700]  1475D  - Cleaning the Phone
+(Only 4 listed: use tag filter 1200-1700 for more.)
+
+--- BINARY SEARCH ---  (tag: https://codeforces.com/problemset?tags=binary+search)
+[1100]  706B   - Interesting drink
+[1200]  474B   - Worms
+[1400]  1201C  - Maximum Median
+[1500]  165B   - Burning Midnight Oil
+[1500]  812C   - Sagheer and Nubian Market
+[1600]  1223C  - Save the Nature
+[1700]  460C   - Present
+
+--- TERNARY SEARCH ---  (tag: https://codeforces.com/problemset?tags=ternary+search)
+[2200]  939E   - Maximize!
+(Rare tag. Learn the idea, then use tag filter.)
+
+--- DIVIDE AND CONQUER / MEET IN THE MIDDLE ---
+(tags: https://codeforces.com/problemset?tags=divide+and+conquer
+       https://codeforces.com/problemset?tags=meet-in-the-middle)
+Not listing from memory to avoid wrong IDs. Filter 1500-2000 and sort by solved count.
+
+--- CONSTRUCTIVE ALGORITHMS ---  (tag: https://codeforces.com/problemset?tags=constructive+algorithms)
+[800]   1454A  - Special Permutation
+[1000]  1342B  - Binary Period
+[1200]  1352B  - Same Parity Summands
+[1300]  1294C  - Product of Three Numbers
+[1300]  1328B  - K-th Beautiful String
+[1500]  1352G  - Special Permutation
+[1500]  1399D  - Binary String To Subsequences
+[1700]  1325D  - Ehab the Xorcist
+
+--- BITMASKS ---  (tag: https://codeforces.com/problemset?tags=bitmasks)
+[1000]  579A   - Raising Bacteria
+[1600]  1362C  - Johnny and Another Rating Drop
+[1700]  1325D  - Ehab the Xorcist
+(Also practice bitmask DP after you learn dp.)
+
+--- DP ---  (tag: https://codeforces.com/problemset?tags=dp)
+[1100]  1472C  - Long Jumps
+[1300]  189A   - Cut Ribbon
+[1400]  698A   - Vacations
+[1500]  455A   - Boredom
+[1600]  429B   - Working out
+[1700]  706C   - Hard problem
+[1900]  1155D  - Beautiful Array
+(Biggest topic: after these, grind the tag filter 1200-1800.)
+
+=====================================================================
+ DATA STRUCTURES
+=====================================================================
+
+--- DATA STRUCTURES ---  (tag: https://codeforces.com/problemset?tags=data+structures)
+[1100]  313B   - Ilya and Queries            (prefix sums)
+[1100]  368B   - Sereja and Suffixes         (set / counting)
+[1400]  295A   - Greg and Array               (difference array)
+[1800]  652D   - Nested Segments              (BIT)
+[2000]  5C     - Longest Regular Bracket Sequence (stack)
+[2000]  380C   - Sereja and Brackets          (segment tree)
+
+--- DSU ---  (tag: https://codeforces.com/problemset?tags=dsu)
+[1400]  277A   - Learning Languages
+[1500]  977E   - Cyclic Components
+[1700]  1209D  - Cow and Snacks
+[1900]  25D    - Roads not only in Berland
+
+--- HASHING ---  (tag: https://codeforces.com/problemset?tags=hashing)
+[1700]  126B   - Password
+(Use tag filter for more.)
+
+--- EXPRESSION PARSING ---  (tag: https://codeforces.com/problemset?tags=expression+parsing)
+Rare tag. Use tag filter and pick 3-5.
+
+--- MATRICES ---  (tag: https://codeforces.com/problemset?tags=matrices)
+[1300]  450B   - Jzzhu and Sequences          (matrix expo / recurrence)
+
+=====================================================================
+ GRAPHS AND TREES
+=====================================================================
+
+--- GRAPHS ---  (tag: https://codeforces.com/problemset?tags=graphs)
+[900]   115A   - Party
+[1400]  520B   - Two Buttons                  (BFS)
+[1500]  580C   - Kefa and Park
+[1500]  977E   - Cyclic Components
+[1600]  510C   - Fox and Names                (topological sort)
+
+--- TREES ---  (tag: https://codeforces.com/problemset?tags=trees)
+[900]   115A   - Party
+[1300]  429A   - Xor-tree
+[1500]  580C   - Kefa and Park
+[1800]  161D   - Distance in Tree
+[1800]  1092F  - Tree with Maximum Cost       (rerooting)
+
+--- DFS AND SIMILAR ---  (tag: https://codeforces.com/problemset?tags=dfs+and+similar)
+[900]   115A   - Party
+[1000]  1020B  - Badge
+[1300]  429A   - Xor-tree
+[1500]  580C   - Kefa and Park
+[1600]  377A   - Maze
+
+--- SHORTEST PATHS ---  (tag: https://codeforces.com/problemset?tags=shortest+paths)
+[1900]  20C    - Dijkstra?
+[1900]  1076D  - Edge Deletion
+[2200]  1473E  - Minimum Path
+
+--- FLOWS / GRAPH MATCHINGS / 2-SAT ---  (advanced, learn later)
+(tags: flows, graph+matchings, 2-sat)
+Skipped on purpose: learn theory first (CSES / AtCoder ACL practice),
+then use tag filter 2000+.
+
+=====================================================================
+ MATH
+=====================================================================
+
+--- MATH ---  (tag: https://codeforces.com/problemset?tags=math)
+[800]   1328A  - Divisibility Problem
+[800]   1335A  - Candies and Two Sisters
+[800]   1370A  - Maximum GCD
+[900]   1475A  - Odd Divisor
+[1000]  1A     - Theatre Square
+[1200]  1352C  - K-th Not Divisible by n
+[1300]  1294C  - Product of Three Numbers
+[1300]  1328B  - K-th Beautiful String
+[1600]  1342C  - Yet Another Counting Problem
+
+--- NUMBER THEORY ---  (tag: https://codeforces.com/problemset?tags=number+theory)
+[800]   1370A  - Maximum GCD
+[900]   26A    - Almost Prime
+[1300]  230B   - T-primes
+[1300]  1360D  - Buying Shovels
+[1600]  1342C  - Yet Another Counting Problem
+[1600]  1350C  - Orac and LCM
+
+--- COMBINATORICS ---  (tag: https://codeforces.com/problemset?tags=combinatorics)
+[1500]  1391C1 - Cyclic Permutations
+[1900]  1475E  - Advertising Agency
+[2200]  1342E  - Placing Rooks
+
+--- PROBABILITIES / CRT / FFT / GEOMETRY ---
+(tags: probabilities, chinese+remainder+theorem, fft, geometry)
+Use tag filter, sorted by rating. FFT and CRT can wait until 1900+.
+
+--- GAMES ---  (tag: https://codeforces.com/problemset?tags=games)
+[1200]  1472D  - Even-Odd Game
+(Use tag filter 1200-1700 for more; learn Nim and Grundy basics first.)
+
+=====================================================================
+ STRINGS
+=====================================================================
+
+--- STRINGS ---  (tag: https://codeforces.com/problemset?tags=strings)
+[800]   112A   - Petya and Strings
+[800]   1367A  - Short Substrings
+[1000]  118A   - String Task
+[1000]  1342B  - Binary Period
+[1500]  550A   - Two Substrings
+[1500]  1360F  - Spy-string
+[1700]  126B   - Password                     (prefix function)
+
+--- STRING SUFFIX STRUCTURES ---  (advanced)
+(tag: https://codeforces.com/problemset?tags=string+suffix+structures)
+Learn suffix array / automaton later, then filter 2000+.
+
+=====================================================================
+ MISC
+=====================================================================
+
+--- INTERACTIVE ---  (tag: https://codeforces.com/problemset?tags=interactive)
+[1500]  1167B  - Lost Numbers
+[1900]  1103B  - Game with modulo
+(Read the interactive problem rules first: always flush output.)
+
+--- SCHEDULES ---  (tag: https://codeforces.com/problemset?tags=schedules)
+Very rare tag. Use tag filter if you want to practice it.
+
+=====================================================================
+ SUGGESTED ORDER
+=====================================================================
+1. implementation -> brute force -> sortings -> greedy -> math
+2. binary search -> two pointers -> strings -> bitmasks
+3. dp -> graphs / dfs / trees -> dsu -> data structures
+4. number theory -> combinatorics -> shortest paths
+5. everything else (flows, fft, suffix structures, 2-sat)
+
+All the best, keep solving!

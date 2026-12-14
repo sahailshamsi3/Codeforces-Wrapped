@@ -15,11 +15,13 @@ files/
     ├── README.md                     # Quick-start instructions and file map
     ├── favicon.svg                   # SVG site icon
     ├── index.html                    # Main application entry point (Wrapped + Roadmap)
+    ├── sheet.html                    # Topic-wise Practice Sheet page
     ├── css/
     │   ├── base.css                  # CSS variables, reset, ambient background, header
     │   ├── components.css            # Inputs, buttons, search panel, loader, topbar, segmented controls
     │   ├── cards.css                 # Story/Bento views, cards, bar charts, heatmap, hour chart, duel grid, roadmap styles
-    │   └── hero.css                  # Opening curtain, hero split layout, ASCII sphere, what-we-do strip, scroll reveals
+    │   ├── hero.css                  # Opening curtain, hero split layout, ASCII sphere, what-we-do strip, scroll reveals
+    │   └── sheet.css                 # Practice sheet sticky nav, filters, topic accordions, rating badges, problem rows
     └── js/                           # Global-scope scripts (loaded sequentially in index.html)
         ├── config.js                 # Constants (DAY, ALL_TAGS, RANK_THEMES) and shared state
         ├── utils.js                  # DOM/formatting helpers, rank theming, UI toggles
@@ -31,6 +33,7 @@ files/
         ├── poster.js                 # 1080×1350 PNG poster canvas renderer and share link copier
         ├── roadmap.js                # Topic Roadmap view, tag grouping, completion tracking, and filters
         ├── hero.js                   # Rotating 3D ASCII sphere animation, scroll reveals, and hero CTA helpers
+        ├── sheet.js                  # Topic-wise Practice Sheet data, filters, localStorage progress, and CF AC sync
         └── main.js                   # Keyboard/touch/click listeners and URL query param startup
 ```
 
