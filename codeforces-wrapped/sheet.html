@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Practice Sheet &mdash; Codeforces Wrapped</title>
+    <title>Personalized Practice Engine &mdash; ProSolve</title>
     <link rel="icon" type="image/svg+xml" href="favicon.svg" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -25,91 +25,61 @@
 
     <nav class="sheet-nav" aria-label="Sheet navigation">
         <div class="sheet-nav-left">
-            <a href="index.html" class="back-link">&larr; Wrapped &amp; Roadmap</a>
+            <a href="index.html" class="back-link">&larr; Back to Home</a>
             <div class="sheet-brand">
-                <span class="sheet-brand-tag">PRACTICE SHEET</span>
+                <span class="sheet-brand-tag">PROSOLVE ENGINE</span>
                 <div class="sheet-progress-pill">
-                    <strong id="sheetOverallCount">0 / 0</strong>
-                    <div class="sheet-mini-track">
-                        <div id="sheetOverallFill" class="sheet-mini-fill"></div>
-                    </div>
-                    <span id="sheetOverallPct">0%</span>
+                    <strong id="sheetOverallCount">0 done</strong>
                 </div>
             </div>
         </div>
 
-        <div class="sheet-sync-box">
-            <input id="syncHandle" placeholder="Codeforces handle to sync AC" autocomplete="off" />
-            <button type="button" id="syncBtn" class="primary" onclick="syncSheetFromCF()">Sync AC</button>
+        <div class="segmented" role="tablist" aria-label="Sheet view mode">
+            <button type="button" id="tabPersonal" class="active" onclick="setSheetView('personal')">My Plan</button>
+            <button type="button" id="tabDb" onclick="setSheetView('db')">Curated DB (5 Sections)</button>
         </div>
     </nav>
 
     <section class="sheet-hero">
-        <div class="sheet-hero-top">
-            <div>
-                <div class="eyebrow">Topic-Wise Curated Sheet</div>
-                <h1>Classic Problem Sheet</h1>
-                <p class="sheet-hero-sub">
-                    Logic-building Codeforces problems ordered by topic and ascending rating.
-                    Rule: think for 30&ndash;40 minutes, read the editorial if stuck, then re-solve after a few days.
-                </p>
-            </div>
-            <div class="sheet-stats-row">
-                <div class="sheet-stat-chip">
-                    <span>Total Topics</span>
-                    <strong id="statTopics">0</strong>
-                </div>
-                <div class="sheet-stat-chip">
-                    <span>Problems</span>
-                    <strong id="statProblems">0</strong>
-                </div>
-                <div class="sheet-stat-chip">
-                    <span>Solved</span>
-                    <strong id="statSolved">0</strong>
-                </div>
-            </div>
-        </div>
+        <div class="eyebrow">Adaptive Problem Engine</div>
+        <h1>Your Personalized Practice Sheet</h1>
+        <p class="sheet-hero-sub">
+            Enter your Codeforces handle. ProSolve analyzes your submissions, surfaces unsolved attempts and weak-topic
+            recovery sets (<code>rating &plusmn;200</code>), picks challenging problems in solved topics (<code>rating &plusmn;200</code>),
+            and introduces untouched topics (<code>rating &plusmn;100</code> &amp; below).
+        </p>
 
-        <div class="order-banner">
-            <div class="order-banner-title">Suggested Learning Order</div>
-            <div class="order-steps">
-                <div class="order-step"><b>01 · FOUNDATIONS</b>implementation &rarr; brute force &rarr; sortings &rarr; greedy &rarr; math</div>
-                <div class="order-step"><b>02 · CORE</b>binary search &rarr; two pointers &rarr; strings &rarr; bitmasks</div>
-                <div class="order-step"><b>03 · STRUCTURES &amp; DP</b>dp &rarr; graphs / dfs / trees &rarr; dsu &rarr; data structures</div>
-                <div class="order-step"><b>04 · MATH &amp; PATHS</b>number theory &rarr; combinatorics &rarr; shortest paths</div>
-                <div class="order-step"><b>05 · ADVANCED</b>flows, fft, suffix structures, 2-sat</div>
+        <div class="engine-search-card">
+            <div class="engine-input-row">
+                <input id="sheetHandle" placeholder="Enter your Codeforces handle (e.g. tourist)" autocomplete="off" />
+                <button type="button" id="analyzeBtn" class="primary" onclick="analyzeAndBuildSheet()">Build My Sheet</button>
+            </div>
+            <div class="engine-footer-row">
+                <div class="demo-chips">
+                    <span>Try:</span>
+                    <button type="button" class="demo-chip" onclick="quickSheetTry('tourist')">tourist</button>
+                    <button type="button" class="demo-chip" onclick="quickSheetTry('jiangly')">jiangly</button>
+                    <button type="button" class="demo-chip" onclick="quickSheetTry('ecnerwala')">ecnerwala</button>
+                </div>
+                <div id="sheetStatusMsg" class="sheet-sync-msg"></div>
             </div>
         </div>
     </section>
 
-    <section class="sheet-controls" aria-label="Sheet filters">
+    <section id="profileBanner" class="profile-banner" style="display:none;"></section>
+
+    <section id="dbControls" class="sheet-controls" style="display:none;" aria-label="Database filters">
         <div class="sheet-filter-row">
-            <div class="sheet-pill-group" id="catFilters"></div>
+            <div class="sheet-pill-group" id="dbSectionFilters"></div>
             <div class="sheet-search-wrap">
-                <input id="sheetSearch" placeholder="Search problem, ID (e.g. 1352C), or topic..." autocomplete="off" />
+                <input id="dbSearch" placeholder="Search problem, ID, or tag..." autocomplete="off" />
             </div>
         </div>
-
-        <div class="sheet-filter-row">
-            <div class="sheet-pill-group" id="statusFilters">
-                <button type="button" class="filter-pill active" data-status="all">All</button>
-                <button type="button" class="filter-pill" data-status="todo">Remaining</button>
-                <button type="button" class="filter-pill" data-status="done">Solved</button>
-            </div>
-
-            <div class="sheet-pill-group" id="ratingFilters">
-                <button type="button" class="filter-pill active" data-rating="all">All Ratings</button>
-                <button type="button" class="filter-pill" data-rating="800-1100">800&ndash;1100</button>
-                <button type="button" class="filter-pill" data-rating="1200-1500">1200&ndash;1500</button>
-                <button type="button" class="filter-pill" data-rating="1600+">1600+</button>
-            </div>
-        </div>
-
-        <div id="sheetSyncMsg" class="sheet-sync-msg"></div>
     </section>
 
     <main id="sheetContainer" class="sheet-container"></main>
 
+    <script src="js/problem_db.js"></script>
     <script src="js/sheet.js"></script>
 </body>
 

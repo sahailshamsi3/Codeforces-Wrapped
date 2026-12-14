@@ -37,9 +37,12 @@ All core client-side Codeforces features are implemented and live on `master` wi
 2. **Wrapped & Topic Roadmap Workspace** (Middle Section of `index.html`)
    - **Wrapped Mode**: Fetches `user.info`, `user.status`, and `user.rating` (cached per handle) across `30`, `60`, `90` days or `Full career`, generating 10+ insight cards, a 1v1 duel comparison, "Try These Next" recommendations, confetti, shareable URLs, and a 1080×1350 PNG poster export.
    - **Roadmap Mode**: Organizes all 31 Codeforces tags into 5 progressive tiers (*Foundations*, *Core Techniques*, *Data Structures & DP*, *Graphs & Trees*, *Strings, Math & Specialized*) with completion counts and `All` / `Completed` / `Remaining` filters.
-3. **Topic-Wise Practice Sheet** (`codeforces-wrapped/sheet.html`, `css/sheet.css`, `js/sheet.js`)
-   - Populated from `questions.txt` in exact category and topic-wise order with ascending ratings, technique tags, and direct Codeforces problem/tag links.
-   - Supports `localStorage` completion tracking (`cf_sheet_done_v1`), one-click **Sync AC** from any Codeforces handle (`user.status`), category/status/rating-band filters, search, collapsible topic cards, and a 5-stage **Suggested Learning Order** guide.
+3. **Personalized Practice Engine & Local Problem DB** (`codeforces-wrapped/sheet.html`, `css/sheet.css`, `js/problem_db.js`, `js/sheet.js`)
+   - Local curated database (`PROBLEM_DB`) organized into the 5 Roadmap sections (*Foundations*: 38, *Core Techniques*: 32, *Data Structures & DP*: 32, *Graphs & Trees*: 32, *Strings, Math & Specialized*: 33 — 167 total logic & patience-building problems).
+   - Entering a Codeforces handle fetches `user.info` and `user.status` to generate:
+     - **Recovery & Weak Topics**: Unsolved CF attempts + curated weak-topic picks within `currRating ± 200`.
+     - **Level-Up in Solved Topics**: Challenging curated picks in solved topics within `currRating ± 200`.
+     - **Untouched Topics**: Curated picks in untouched topics within `currRating ± 100` plus foundational warmups below.
 
 ---
 
@@ -89,7 +92,8 @@ files/
         ├── poster.js                 # 1080×1350 PNG poster canvas renderer and share link copier
         ├── roadmap.js                # Topic Roadmap view, tag grouping, completion tracking, and filters
         ├── hero.js                   # Rotating 3D ASCII sphere animation, scroll reveals, and hero CTA helpers
-        ├── sheet.js                  # Topic-wise Practice Sheet data, filters, localStorage progress, and CF AC sync
+        ├── problem_db.js             # Local curated DB (5 Roadmap sections, 32-38 problems/section)
+        ├── sheet.js                  # Personalized Practice Engine + Curated DB browser
         └── main.js                   # Keyboard/touch/click listeners and URL query param startup
 ```
 
@@ -129,5 +133,5 @@ files/
 8. **`poster.js`** — `downloadPoster()` (1080×1350 PNG canvas) and `copyShareLink()`.
 9. **`roadmap.js`** — `ROADMAP_GROUPS` (31 tags in 5 tiers), `setAppMode(mode)`, `analyzeRoadmap(subs)`, `setRoadmapFilter(filter)`, and `renderRoadmap(bundle)`.
 10. **`hero.js`** — Rotating 3D ASCII dot-matrix sphere (`#asciiSphere`), `IntersectionObserver` scroll reveals, `scrollToWorkspace()`, and `tryDemoHero()`.
-11. **`sheet.js`** — Self-contained script for `sheet.html` containing `SHEET_DATA` (all topics & problems from `questions.txt`), `localStorage` persistence, `syncSheetFromCF()`, and category/status/rating/search filtering.
+11. **`problem_db.js`** & **`sheet.js`** — `PROBLEM_DB` (167 curated logic/patience-building problems across the 5 Roadmap sections) plus the Personalized Practice Engine (`buildPersonalizedPlan()`, `analyzeAndBuildSheet()`) and 5-section DB browser.
 12. **`main.js`** — Keyboard/touch/click listeners and URL query parameter startup (`?range=`, `?mode=`, `?handle=`).
