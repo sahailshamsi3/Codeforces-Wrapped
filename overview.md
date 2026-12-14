@@ -1,12 +1,34 @@
 # ProSolve (Codeforces Wrapped) — Repository Overview
 
-**ProSolve** (currently housed in `codeforces-wrapped/`) is a zero-build, client-side web application that turns a user's Codeforces profile, submission history, and contest rating history into an engaging **Wrapped** summary (Story carousel + Bento dashboard), a **Topic Roadmap** tracker, personalized practice recommendations, a **1v1 Rival Duel**, a downloadable **1080×1350 PNG poster**, and a curated **Topic-Wise Practice Sheet**.
+**ProSolve** (currently housed in `codeforces-wrapped/`) is an evolving competitive programming & problem-solving platform. Today it is a zero-build, client-side Codeforces web app featuring an interactive **Wrapped** summary (Story carousel + Bento dashboard), a **Topic Roadmap** tracker, personalized recommendations, a **1v1 Rival Duel**, a **1080×1350 PNG poster** export, and a curated **Topic-Wise Practice Sheet**. Long-term (outlined in `idea.md`), ProSolve aims to become a personalized, multi-platform training & community hub.
 
 ---
 
-## Current Progress (What's Built)
+## Product Vision & Long-Term Architecture (`idea.md`)
 
-All core client-side features are implemented and live on `master` with no build step required:
+ProSolve is designed to give beginner-to-pro programmers clear direction instead of random problem grinding, tailored to **three user tracks**:
+1. **ICPC Prep** — Speed, execution, and mock ICPC-style contest practice.
+2. **DSA / Interview Prep** — Interview-oriented problem sets and a mock interview section.
+3. **General Problem-Solving & Contest Growth** — Targeted practice to perform better in upcoming contests.
+
+### Planned Core Systems & Pages
+- **Onboarding & Multi-Platform Auth**: Sign-in/log-in flow where users link handles across **Codeforces, CodeChef, AtCoder, and LeetCode** (with consent) and answer onboarding questions so the app can analyze submission history and unsolved counts.
+- **Daily Quest / Mission Engine**: Serves daily curated problems filtered by:
+  - Solved vs. unsolved history
+  - Untouched topics expected at the user's rating range (with a slight threshold above current rating)
+  - Weak topics where the user historically took longer to break down and implement
+- **Planned App Structure**:
+  1. **Landing Page**: Product introduction + *Get Started* → Sign-in / Log-in & new-user handle/goal onboarding.
+  2. **Main Page**: Curated resources, additional practice problems, and track-specific modules (Mock Interview for DSA, Mock ICPC for ICPC).
+  3. **Profile Page**: Unified ratings across all linked platforms, improvement graphs, streaks, and heatmaps.
+  4. **Contributions Section**: Community-contributed code and video solutions (in any language) for past contests across platforms, with optional pre-upload checks.
+  5. **Daily Mission Section**: Adaptive daily problem queue driven by recent performance.
+
+---
+
+## Current Progress (What's Built Today)
+
+All core client-side Codeforces features are implemented and live on `master` with no build step required:
 
 1. **Engaging Opening & Hero Animations** (`codeforces-wrapped/index.html`, `css/hero.css`, `js/hero.js`)
    - Minimalist dark split-hero inspired by `img.jpeg` with an opening curtain reveal, staggered headline/CTA entrance, and a rotating 3D ASCII dot-matrix sphere (`#asciiSphere`) with mouse-tilt parallax.
@@ -21,16 +43,16 @@ All core client-side features are implemented and live on `master` with no build
 
 ---
 
-## Future Goals (Roadmap for Collaborators)
+## Future Goals (Next Milestones for Collaborators)
 
-These are the next milestones to take **ProSolve** forward:
+To bridge the current Codeforces-only MVP to the full `idea.md` vision:
 
-- **Single Canonical Entry Point**: Clean up or redirect the legacy root `files/index.html` to `codeforces-wrapped/index.html` (or promote `codeforces-wrapped/` to the repository root) so deployments have one entry point.
-- **Cross-Page Handle & State Sharing**: Pass the active Codeforces handle between `index.html` (Wrapped/Roadmap) and `sheet.html` (Practice Sheet) via `localStorage` or `?handle=` so users don't have to re-enter their handle.
-- **Spaced Repetition & Sheet Enhancements**: Implement the "re-solve after a few days" rule from `questions.txt` with due-date reminders, personal problem notes, and editorial links.
-- **Persistence & Accounts (Optional Backend)**: Add optional authentication/cloud sync for cross-device progress, saved duels, and friend leaderboards.
-- **Multi-Platform Expansion**: Extend ProSolve's Wrapped, Roadmap, and Practice Sheet model beyond Codeforces (e.g., AtCoder, LeetCode).
-- **Testing & CI**: Add automated browser/smoke tests and lint checks on pull requests.
+- **Entry Point & Auth Flow**: Retiring/redirecting the legacy root `files/index.html`, adding real sign-in/log-in, and routing *Get Started* through onboarding (handle linking + track selection: ICPC / DSA / Contest Growth).
+- **Multi-Platform Integrations**: Add API/handle ingestion for **CodeChef, AtCoder, and LeetCode** alongside Codeforces, and unify them into the **Profile Page** (cross-platform ratings, streaks, heatmaps).
+- **Daily Mission & Spaced Repetition**: Build the adaptive Daily Quest generator (untouched topics above rating threshold + slow/weak topics) and spaced-repetition "re-solve after a few days" reminders on `sheet.html`.
+- **Track-Specific Practice Modes**: Add the **Mock Interview** module (DSA track) and **Mock ICPC** practice module (ICPC track) on the Main Page.
+- **Community Contributions**: Build backend storage/moderation for user-submitted code & video solutions to past contests.
+- **Cross-Page State & Testing**: Share active handles/preferences across `index.html` and `sheet.html`, and add automated UI/smoke tests.
 
 ---
 
@@ -42,6 +64,7 @@ files/
 ├── overview.md                       # Repository overview, current progress, future goals, and file map
 ├── curr_updated                      # Earlier update notes placeholder
 ├── curr_updated.md                   # Update log tracking completed feature milestones
+├── idea.md                           # Full ProSolve product vision, tracks, and planned pages
 ├── questions.txt                     # Source topic-wise Codeforces problem list & learning order
 ├── img.jpeg                          # Visual design reference for the hero layout & ASCII sphere
 └── codeforces-wrapped/
@@ -85,8 +108,8 @@ files/
   - Vector favicon for the application.
 - **`files/codeforces-wrapped/README.md`**
   - Documents that no build step is required (open `index.html` in a browser) and outlines the `css/` and `js/` structure.
-- **`files/curr_updated.md`** / **`files/questions.txt`** / **`files/img.jpeg`**
-  - Project update tracker, curated problem list source, and hero visual reference.
+- **`files/curr_updated.md`** / **`files/idea.md`** / **`files/questions.txt`** / **`files/img.jpeg`**
+  - Project update tracker, full ProSolve product vision, curated problem list source, and hero visual reference.
 
 ### Stylesheets (`codeforces-wrapped/css/`)
 - **`base.css`**: Dark-theme CSS custom properties (`--bg: #070b14`, `--panel`, `--accent`, `--accent-2`, `--good`, `--bad`, `--warn`), `.ambient` dot-grid and floating `.orb` elements, `#confetti`, and typography (`Inter`, `Space Grotesk`, `JetBrains Mono`).
