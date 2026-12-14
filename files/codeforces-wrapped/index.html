@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Codeforces Wrapped</title>
+    <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Space+Grotesk:wght@600;700&display=swap"
+        rel="stylesheet" />
+
+    <!-- Styles -->
+    <link rel="stylesheet" href="css/base.css" />
+    <link rel="stylesheet" href="css/components.css" />
+    <link rel="stylesheet" href="css/cards.css" />
+</head>
+
+<body>
+    <div class="ambient">
+        <div class="orb one"></div>
+        <div class="orb two"></div>
+    </div>
+    <canvas id="confetti"></canvas>
+    <canvas id="posterCanvas" width="1080" height="1350" style="display:none;"></canvas>
+
+    <header>
+        <div class="eyebrow">Competitive Insights</div>
+        <h1>Codeforces Wrapped</h1>
+        <p>Pick a period, see your strengths and weak spots, and get a practice plan with problems to solve next.</p>
+    </header>
+
+    <div class="mode-switcher" role="tablist" aria-label="Experience mode">
+        <button type="button" id="wrappedAppBtn" class="mode-btn active" onclick="setAppMode('wrapped')">
+            <span class="mode-icon">✦</span> Wrapped
+        </button>
+        <button type="button" id="roadmapAppBtn" class="mode-btn" onclick="setAppMode('roadmap')">
+            <span class="mode-icon">✓</span> Roadmap
+        </button>
+    </div>
+
+    <div class="search-shell">
+        <div class="search-row">
+            <div class="input-wrap">
+                <input id="handle" placeholder="Your Codeforces handle" autocomplete="off" />
+            </div>
+            <button id="goBtn" class="primary" onclick="getWrap()">Show my wrap</button>
+        </div>
+
+        <div class="range-row">
+            <span>Period:</span>
+            <div class="segmented" id="rangeSeg">
+                <button type="button" data-days="30" class="active">30 days</button>
+                <button type="button" data-days="60">60 days</button>
+                <button type="button" data-days="90">90 days</button>
+                <button type="button" data-days="0">Full career</button>
+            </div>
+        </div>
+
+        <div id="duelBox" class="duel-box">
+            <div class="input-wrap">
+                <input id="rivalHandle" placeholder="Optional: Rival handle for 1v1 duel" autocomplete="off" />
+            </div>
+        </div>
+
+        <div class="search-footer">
+            <div class="demo-chips">
+                <span>Try:</span>
+                <button type="button" class="demo-chip" onclick="quickTry('tourist')">tourist</button>
+                <button type="button" class="demo-chip" onclick="quickTry('jiangly')">jiangly</button>
+                <button type="button" class="demo-chip" onclick="quickTry('ecnerwala')">ecnerwala</button>
+            </div>
+            <button type="button" id="duelToggle" class="duel-toggle" onclick="toggleDuel()">+ Compare with a
+                friend</button>
+        </div>
+    </div>
+
+    <div id="message" role="alert"></div>
+
+    <div id="loader">
+        <div id="loaderText" style="font-size:14px;color:var(--text);font-weight:600;">Fetching Codeforces profile &
+            submissions...</div>
+        <div class="pulse-bar"><span></span></div>
+        <div style="font-size:12.5px;color:var(--muted);">Crunching tags, rating bands, peak hours &amp; upsolves</div>
+    </div>
+
+    <section id="wrap">
+        <div class="topbar">
+            <div class="profile-pill">
+                <img id="avatarImg" class="avatar" alt="Avatar" src="" />
+                <div class="profile-meta">
+                    <strong id="profileHandle">-</strong>
+                    <span id="profileRank">-</span>
+                </div>
+            </div>
+
+            <div class="toolbar-actions">
+                <div class="segmented" role="tablist">
+                    <button id="storyModeBtn" class="active" onclick="setMode('story')">Story</button>
+                    <button id="bentoModeBtn" onclick="setMode('bento')">Dashboard</button>
+                </div>
+                <button class="secondary" onclick="copyShareLink()" title="Copy shareable link">Share</button>
+                <button class="primary" onclick="downloadPoster()">Download PNG</button>
+            </div>
+        </div>
+
+
+        <!-- Need to be updated with the new version -->
+        <div id="storyView">
+            <div id="storyDots" class="story-dots"></div>
+            <div id="cardWrap"></div>
+            <div class="controls">
+                <button id="prevBtn" class="secondary" onclick="changeCard(-1)">&larr; Previous</button>
+                <span id="progress" class="progress"></span>
+                <button id="nextBtn" class="secondary" onclick="changeCard(1)">Next &rarr;</button>
+            </div>
+            <div class="kbd-hint">Tip: Use &larr; / &rarr; arrow keys or swipe cards</div>
+        </div>
+        <!-- h -->
+
+        <div id="bentoView"></div>
+    </section>
+
+    <section id="roadmapView"></section>
+
+    <!-- Scripts: order matters (all share one global scope) -->
+    <script src="js/config.js"></script>
+    <script src="js/utils.js"></script>
+    <script src="js/api.js"></script>
+    <script src="js/analysis.js"></script>
+    <script src="js/recommendations.js"></script>
+    <script src="js/cards.js"></script>
+    <script src="js/render.js"></script>
+    <script src="js/poster.js"></script>
+    <script src="js/roadmap.js"></script>
+    <script src="js/main.js"></script>
+</body>
+
+</html>
