@@ -1,6 +1,36 @@
-# Codeforces Wrapped — Repository Overview
+# ProSolve (Codeforces Wrapped) — Repository Overview
 
-**Codeforces Wrapped** is a zero-build, client-side web application that fetches a user's Codeforces profile, submission history, and contest rating history to generate an interactive "Wrapped" summary (available in both a **Story** carousel view and a **Dashboard / Bento** grid view), a **Topic Roadmap** tracker, personalized practice recommendations, a 1v1 friend comparison, and a downloadable 1080×1350 PNG poster.
+**ProSolve** (currently housed in `codeforces-wrapped/`) is a zero-build, client-side web application that turns a user's Codeforces profile, submission history, and contest rating history into an engaging **Wrapped** summary (Story carousel + Bento dashboard), a **Topic Roadmap** tracker, personalized practice recommendations, a **1v1 Rival Duel**, a downloadable **1080×1350 PNG poster**, and a curated **Topic-Wise Practice Sheet**.
+
+---
+
+## Current Progress (What's Built)
+
+All core client-side features are implemented and live on `master` with no build step required:
+
+1. **Engaging Opening & Hero Animations** (`codeforces-wrapped/index.html`, `css/hero.css`, `js/hero.js`)
+   - Minimalist dark split-hero inspired by `img.jpeg` with an opening curtain reveal, staggered headline/CTA entrance, and a rotating 3D ASCII dot-matrix sphere (`#asciiSphere`) with mouse-tilt parallax.
+   - **What We Do** 3-card feature strip (`01 / WRAPPED`, `02 / PRACTICE & DUEL`, `03 / ROADMAP`) with scroll-triggered reveals.
+   - **Get Started** navigates to `sheet.html`; **Try Demo** scrolls to the workspace and loads `tourist`.
+2. **Wrapped & Topic Roadmap Workspace** (Middle Section of `index.html`)
+   - **Wrapped Mode**: Fetches `user.info`, `user.status`, and `user.rating` (cached per handle) across `30`, `60`, `90` days or `Full career`, generating 10+ insight cards, a 1v1 duel comparison, "Try These Next" recommendations, confetti, shareable URLs, and a 1080×1350 PNG poster export.
+   - **Roadmap Mode**: Organizes all 31 Codeforces tags into 5 progressive tiers (*Foundations*, *Core Techniques*, *Data Structures & DP*, *Graphs & Trees*, *Strings, Math & Specialized*) with completion counts and `All` / `Completed` / `Remaining` filters.
+3. **Topic-Wise Practice Sheet** (`codeforces-wrapped/sheet.html`, `css/sheet.css`, `js/sheet.js`)
+   - Populated from `questions.txt` in exact category and topic-wise order with ascending ratings, technique tags, and direct Codeforces problem/tag links.
+   - Supports `localStorage` completion tracking (`cf_sheet_done_v1`), one-click **Sync AC** from any Codeforces handle (`user.status`), category/status/rating-band filters, search, collapsible topic cards, and a 5-stage **Suggested Learning Order** guide.
+
+---
+
+## Future Goals (Roadmap for Collaborators)
+
+These are the next milestones to take **ProSolve** forward:
+
+- **Single Canonical Entry Point**: Clean up or redirect the legacy root `files/index.html` to `codeforces-wrapped/index.html` (or promote `codeforces-wrapped/` to the repository root) so deployments have one entry point.
+- **Cross-Page Handle & State Sharing**: Pass the active Codeforces handle between `index.html` (Wrapped/Roadmap) and `sheet.html` (Practice Sheet) via `localStorage` or `?handle=` so users don't have to re-enter their handle.
+- **Spaced Repetition & Sheet Enhancements**: Implement the "re-solve after a few days" rule from `questions.txt` with due-date reminders, personal problem notes, and editorial links.
+- **Persistence & Accounts (Optional Backend)**: Add optional authentication/cloud sync for cross-device progress, saved duels, and friend leaderboards.
+- **Multi-Platform Expansion**: Extend ProSolve's Wrapped, Roadmap, and Practice Sheet model beyond Codeforces (e.g., AtCoder, LeetCode).
+- **Testing & CI**: Add automated browser/smoke tests and lint checks on pull requests.
 
 ---
 
@@ -8,13 +38,16 @@
 
 ```
 files/
-├── index.html                        # Legacy root HTML copy (lacks favicon & roadmap mode; references css/ and js/ directly)
-├── overview.md                       # Repository overview and file breakdown
-├── curr_updated                      # Placeholder file for upcoming update details
+├── index.html                        # Legacy root HTML copy (lacks hero, favicon & roadmap mode)
+├── overview.md                       # Repository overview, current progress, future goals, and file map
+├── curr_updated                      # Earlier update notes placeholder
+├── curr_updated.md                   # Update log tracking completed feature milestones
+├── questions.txt                     # Source topic-wise Codeforces problem list & learning order
+├── img.jpeg                          # Visual design reference for the hero layout & ASCII sphere
 └── codeforces-wrapped/
     ├── README.md                     # Quick-start instructions and file map
     ├── favicon.svg                   # SVG site icon
-    ├── index.html                    # Main application entry point (Wrapped + Roadmap)
+    ├── index.html                    # Main application entry point (Hero + Wrapped + Roadmap)
     ├── sheet.html                    # Topic-wise Practice Sheet page
     ├── css/
     │   ├── base.css                  # CSS variables, reset, ambient background, header
@@ -43,67 +76,35 @@ files/
 
 ### HTML, Assets & Documentation
 - **`files/codeforces-wrapped/index.html`**
-  - Main single-page UI: `favicon.svg` icon, ambient orb background, hidden `<canvas>` elements (`#confetti` and `#posterCanvas`), header, **Wrapped / Roadmap** mode switcher (`#wrappedAppBtn`, `#roadmapAppBtn`), search panel (`#handle`, period selector `#rangeSeg`, collapsible 1v1 `#duelBox`, demo chips for `tourist`, `jiangly`, `ecnerwala`), `#loader`, `#wrap` results container (`#storyView` and `#bentoView`), and `#roadmapView`.
-  - Scripts are loaded synchronously in order so they share a single global scope.
+  - Main single-page UI: opening curtain, split hero (`#asciiSphere`, **Get Started** → `sheet.html`, **Try Demo**), **What We Do** strip, and the middle `#workspaceSection` containing the **Wrapped / Roadmap** mode switcher (`#wrappedAppBtn`, `#roadmapAppBtn`), search panel (`#handle`, `#rangeSeg`, `#duelBox`), `#loader`, `#wrap` (`#storyView` and `#bentoView`), and `#roadmapView`.
+- **`files/codeforces-wrapped/sheet.html`**
+  - Dedicated Topic-Wise Practice Sheet page with sticky progress/sync navbar, 5-stage Suggested Learning Order banner, category/status/rating/search filters, and collapsible topic cards.
 - **`files/index.html`**
-  - Earlier root HTML copy without `favicon.svg` or the Roadmap mode switcher, pointing to `css/...` and `js/...` relative to the root.
+  - Earlier root HTML copy without the hero, `favicon.svg`, or Roadmap mode switcher, pointing to `css/...` and `js/...` relative to the root.
 - **`files/codeforces-wrapped/favicon.svg`**
   - Vector favicon for the application.
 - **`files/codeforces-wrapped/README.md`**
   - Documents that no build step is required (open `index.html` in a browser) and outlines the `css/` and `js/` structure.
-- **`files/curr_updated`**
-  - Empty placeholder file reserved for upcoming update details.
+- **`files/curr_updated.md`** / **`files/questions.txt`** / **`files/img.jpeg`**
+  - Project update tracker, curated problem list source, and hero visual reference.
 
 ### Stylesheets (`codeforces-wrapped/css/`)
-- **`base.css`**
-  - Defines dark-theme CSS custom properties (`--bg: #070b14`, `--panel`, `--accent`, `--accent-2`, `--good`, `--bad`, `--warn`, `--radius: 18px`).
-  - Styles the `.ambient` dot-grid background with two animated floating `.orb` elements, `#confetti` overlay, and typography (`Inter`, `Space Grotesk`, `JetBrains Mono`).
-- **`components.css`**
-  - Styles form inputs, `.primary`/`.secondary` buttons, the glassmorphic `.search-shell`, `.demo-chip` pills, `#duelBox` toggle, `#message` alert area, `#loader` shimmer bar, `.topbar` profile pill, and `.segmented` controls.
-- **`cards.css`**
-  - Styles `#storyView` (single-card view with `.story-dots` progress bar and slide animations) and `#bentoView` (responsive CSS grid with `.card.wide` spanning 2 columns above 700px).
-  - Adds mouse-tracking radial spotlight hover effects (`--mx`, `--my`), animated horizontal progress bars (`.bars-wrap`), the 10-column `.heat` activity grid, 24-hour `.hour-bars` chart, `.chips`/`.list` items, `.rec-tabs`, `.duel-grid`, and Topic Roadmap cards/filters.
+- **`base.css`**: Dark-theme CSS custom properties (`--bg: #070b14`, `--panel`, `--accent`, `--accent-2`, `--good`, `--bad`, `--warn`), `.ambient` dot-grid and floating `.orb` elements, `#confetti`, and typography (`Inter`, `Space Grotesk`, `JetBrains Mono`).
+- **`components.css`**: Form inputs, `.primary`/`.secondary` buttons, `.mode-switcher`, `.search-shell`, `.demo-chip` pills, `#duelBox`, `#message`, `#loader`, `.topbar`, and `.segmented` controls.
+- **`cards.css`**: `#storyView`, `#bentoView`, mouse-tracking spotlight hover (`--mx`, `--my`), `.bars-wrap`, 10-column `.heat` activity grid, 24-hour `.hour-bars`, `.rec-tabs`, `.duel-grid`, and Topic Roadmap cards/filters.
+- **`hero.css`**: Opening curtain lift animation, staggered hero text reveal, split hero grid, `#asciiSphere` container, `.info-strip` cards, `.workspace-section` framing, and `.reveal-on-scroll` transitions (with `prefers-reduced-motion` support).
+- **`sheet.css`**: Sticky `.sheet-nav` bar, `.order-banner`, `.filter-pill` controls, collapsible `.topic-card-sheet` accordions, `.problem-row` grid, and color-coded `.rating-badge` styles.
 
 ### JavaScript Modules (`codeforces-wrapped/js/`)
-1. **`config.js`**
-   - Constants: `DAY` (`86400`), `ALL_TAGS` (31 Codeforces problem tags), and `RANK_THEMES` (8 rank-to-accent-color mappings from `newbie` to `legendary grandmaster`).
-   - Shared state: `cards`, `current`, `navDir`, `viewMode`, `runId`, `cachedProblemset`, `lastSummary`, `rangeDays` (default `30`), `bundleCache`, recommendation pools (`recPools`, `recPick`, `recTab`), and roadmap state (`appMode`, `lastBundle`, `roadmapFilter`).
-2. **`utils.js`**
-   - Helpers: `$`, `esc` (HTML escaping), `pct`, `avg`, `dayKey`, `hourLabel`, `setMessage`, `periodText`, `periodShort`, `windowStart`, `hexToRgba`.
-   - `applyRankTheme(rankStr)`: dynamically updates `--accent`, `--accent-2`, and `--accent-soft` CSS variables based on the user's Codeforces rank.
-   - `barsHtml(rows)`, `quickTry(handle)`, and `toggleDuel()`.
-3. **`api.js`**
-   - `cfFetch(endpoint)`: calls `https://codeforces.com/api/` and validates `status === "OK"`.
-   - `fetchUserBundle(handle)` & `loadBundle(handle)`: fetches `user.info`, `user.status`, and `user.rating` in parallel, caching results per handle in `bundleCache` so switching time periods or modes does not re-fetch.
-   - `getWrap()`: orchestrates loading the primary user (and optional rival), updates URL query params (`?handle=...&range=...&mode=...`), routes to `renderRoadmap(main)` when `appMode === "roadmap"`, or invokes `buildExperience()` and asynchronously triggers `getRecommendations()` to splice the **Try These Next** card into the deck.
-4. **`analysis.js`**
-   - `analyzeWindow(subs)`: groups submissions chronologically by problem (`contestId-index`), tracks attempts/ACs/first-try solves, and aggregates per-tag stats (`tried`, `solved`, `rate`, `perSolve`, `avgRating`, `score`). Identifies `strong` (rate ≥ 0.5, tried ≥ 3) and `weak` tags.
-   - `getPersona(topTag, topHour, firstTryRate, topVerdict)`: combines time-of-day (`Midnight`, `Early Bird`, `Daylight`, `Evening`), top tag, and solving style (`Sniper`, `Optimizer`, `Warrior`, `Grinder`) into an archetype title.
-   - `summarizeUser(bundle)`: filters submissions and rating updates to the active `rangeDays` window (`30`, `60`, `90`, or `0` for full career) and computes `hardestItem`, `firstTryRate`, `delta`, `bestRank`, and `spanDays`.
-5. **`recommendations.js`**
-   - `baseRating(allSubs, info)`: estimates current solving level from the last 90 days of ACs (or `info.rating - 200`, fallback `900`), clamped to `[800, 3300]` and rounded to 100.
-   - `getRecommendations(allSubs, info)`: fetches `problemset.problems` once (`cachedProblemset`) and builds 3 pools of up to 24 unattempted problems sorted by `solvedCount`:
-     - `weak` (**Fix weak spots**): weak tags at `[base, base + 200]`
-     - `level` (**Level up**): strong tags at `[base + 100, base + 300]`
-     - `explore` (**Explore new**): untouched tags at `[max(800, base - 200), base + 100]`
-   - `pickRecs()`, `recInnerHtml()`, `setRecTab(k)`, `shuffleRec()`: randomly samples 4 problems per tab and updates `.rec-box` containers.
-6. **`cards.js`**
-   - `buildExperience(mainBundle, rivalBundle)`: populates the profile topbar, computes daily heatmap (latest 90 days), 24-hour distribution, failure verdicts, 200-point rating bands, first-half vs. second-half difficulty shift, pending upsolves (`heartbreaks`), and optional `1v1 Duel` comparison.
-   - Populates `lastSummary` (for PNG export) and the `cards` array:
-     - Output, Peak Solve, Contest Momentum, Consistency Grid, Peak Focus Clock, Strongest Topics, Weakest Topics, Rating Bands, Mistake Patterns, Pending Upsolves (conditional), 1v1 Duel (conditional), Untouched Topics, Your Archetype (with `celebrate: true`).
-7. **`render.js`**
-   - `cardMarkup(c, extraClass)` & `renderCurrentView()`: renders either the single-card `#storyView` or full-grid `#bentoView`.
-   - `changeCard(step)`, `jumpCard(idx)`: handles Story navigation.
-   - `animateInside(root)`: animates bar widths, hour bar heights, and `data-count` number count-ups via `requestAnimationFrame`.
-   - `bindCardSpotlights()`: updates `--mx`/`--my` on card `mousemove`.
-   - `fireConfetti()`: renders a 75-piece particle burst on `#confetti` canvas when viewing the Archetype card.
-8. **`poster.js`**
-   - `downloadPoster()`: draws a 1080×1350 PNG summary onto `#posterCanvas` (rank-tinted glow, handle, rank/rating, archetype, 4 key stats, 30-day heatmap, top 3 topics) and triggers a `<handle>-codeforces-wrapped.png` download.
-   - `copyShareLink()`: copies `location.href` (including `?handle=`, `&range=`, and `&mode=`) to the clipboard.
-9. **`roadmap.js`**
-   - Defines `ROADMAP_GROUPS` organizing all 31 Codeforces tags into 5 categories (*Foundations*, *Core Techniques*, *Data Structures & DP*, *Graphs & Trees*, *Strings, Math & Specialized*).
-   - `setAppMode(mode)`: toggles between `"wrapped"` and `"roadmap"` views and updates search controls.
-   - `analyzeRoadmap(subs)` & `renderRoadmap(bundle)`: counts solved/attempted problems per tag across the user's full submission history, renders overall completion progress, `All` / `Completed` / `Remaining` filters (`setRoadmapFilter`), and links each topic card to its Codeforces problemset filter.
-10. **`main.js`**
-    - Binds `Enter` key on `#handle` and `#rivalHandle`, `ArrowLeft`/`ArrowRight` keys and touch swipe gestures (`> 45px`) for Story mode, and click handlers on `#rangeSeg`.
-    - On load, parses `?range=`, `?mode=`, and `?handle=` from `location.search` and auto-runs `getWrap()` if a handle is present.
+1. **`config.js`** — Constants (`DAY`, `ALL_TAGS`, `RANK_THEMES`) and shared state (`cards`, `rangeDays`, `bundleCache`, `appMode`, `lastBundle`, `roadmapFilter`, etc.).
+2. **`utils.js`** — DOM/formatting helpers, `applyRankTheme(rankStr)`, `barsHtml(rows)`, `quickTry(handle)`, and `toggleDuel()`.
+3. **`api.js`** — `cfFetch(endpoint)`, `fetchUserBundle(handle)`, `loadBundle(handle)`, and `getWrap()` orchestration (routing to `renderRoadmap()` or `buildExperience()` + `getRecommendations()`).
+4. **`analysis.js`** — `analyzeWindow(subs)`, `getPersona(...)`, and `summarizeUser(bundle)`.
+5. **`recommendations.js`** — `baseRating(...)`, `getRecommendations(...)`, `pickRecs()`, `recInnerHtml()`, `setRecTab(k)`, and `shuffleRec()`.
+6. **`cards.js`** — `buildExperience(mainBundle, rivalBundle)` constructing all Wrapped insight cards and `lastSummary`.
+7. **`render.js`** — `cardMarkup()`, `renderCurrentView()`, Story navigation (`changeCard`, `jumpCard`), `animateInside()`, `bindCardSpotlights()`, and `fireConfetti()`.
+8. **`poster.js`** — `downloadPoster()` (1080×1350 PNG canvas) and `copyShareLink()`.
+9. **`roadmap.js`** — `ROADMAP_GROUPS` (31 tags in 5 tiers), `setAppMode(mode)`, `analyzeRoadmap(subs)`, `setRoadmapFilter(filter)`, and `renderRoadmap(bundle)`.
+10. **`hero.js`** — Rotating 3D ASCII dot-matrix sphere (`#asciiSphere`), `IntersectionObserver` scroll reveals, `scrollToWorkspace()`, and `tryDemoHero()`.
+11. **`sheet.js`** — Self-contained script for `sheet.html` containing `SHEET_DATA` (all topics & problems from `questions.txt`), `localStorage` persistence, `syncSheetFromCF()`, and category/status/rating/search filtering.
+12. **`main.js`** — Keyboard/touch/click listeners and URL query parameter startup (`?range=`, `?mode=`, `?handle=`).
