@@ -16,9 +16,14 @@
     <link rel="stylesheet" href="css/base.css" />
     <link rel="stylesheet" href="css/components.css" />
     <link rel="stylesheet" href="css/cards.css" />
+    <link rel="stylesheet" href="css/hero.css" />
 </head>
 
 <body>
+    <div class="opening-curtain" aria-hidden="true">
+        <span class="opening-curtain-text">Codeforces Wrapped</span>
+    </div>
+
     <div class="ambient">
         <div class="orb one"></div>
         <div class="orb two"></div>
@@ -26,20 +31,61 @@
     <canvas id="confetti"></canvas>
     <canvas id="posterCanvas" width="1080" height="1350" style="display:none;"></canvas>
 
-    <header>
-        <div class="eyebrow">Competitive Insights</div>
-        <h1>Codeforces Wrapped</h1>
-        <p>Pick a period, see your strengths and weak spots, and get a practice plan with problems to solve next.</p>
-    </header>
+    <!-- Opening Hero Section -->
+    <section class="hero-section" aria-label="Introduction">
+        <header class="hero-copy">
+            <div class="eyebrow">Competitive Insights</div>
+            <h1 class="hero-title">
+                <span class="line line-1">Codeforces</span>
+                <span class="line line-2">in Motion</span>
+            </h1>
+            <p class="hero-subtitle">Turn your Codeforces submissions, rating momentum, and topic coverage into actionable insights—uncover strengths, fix weak spots, and follow a structured practice roadmap.</p>
+            <div class="hero-actions">
+                <button type="button" class="hero-cta-primary" onclick="scrollToWorkspace()">Get Started</button>
+                <button type="button" class="hero-cta-secondary" onclick="tryDemoHero()">Try Demo &rarr;</button>
+            </div>
+        </header>
 
-    <div class="mode-switcher" role="tablist" aria-label="Experience mode">
-        <button type="button" id="wrappedAppBtn" class="mode-btn active" onclick="setAppMode('wrapped')">
-            <span class="mode-icon">✦</span> Wrapped
-        </button>
-        <button type="button" id="roadmapAppBtn" class="mode-btn" onclick="setAppMode('roadmap')">
-            <span class="mode-icon">✓</span> Roadmap
-        </button>
-    </div>
+        <div class="hero-visual" aria-hidden="true">
+            <div class="sphere-glow"></div>
+            <canvas id="asciiSphere" width="440" height="440"></canvas>
+        </div>
+    </section>
+
+    <!-- What We Do -->
+    <section class="info-strip reveal-on-scroll" aria-label="What we do">
+        <article class="info-card">
+            <div class="info-step">01 / WRAPPED</div>
+            <h3>Performance Breakdown</h3>
+            <p>Analyze 30, 60, 90 days or your full career—peak focus hours, rating bands, mistake verdicts, and pending upsolves.</p>
+        </article>
+        <article class="info-card">
+            <div class="info-step">02 / PRACTICE &amp; DUEL</div>
+            <h3>Smart Recommendations</h3>
+            <p>Get unattempted problem picks tailored to your weak spots, compare 1v1 with friends, and export a 1080&times;1350 PNG poster.</p>
+        </article>
+        <article class="info-card">
+            <div class="info-step">03 / ROADMAP</div>
+            <h3>Topic Mastery Tracker</h3>
+            <p>Track completion across all 31 Codeforces tags organized into 5 progressive tiers from Foundations to Specialized.</p>
+        </article>
+    </section>
+
+    <!-- Middle Portion: Wrapped & Roadmap Workspace -->
+    <main id="workspaceSection" class="workspace-section reveal-on-scroll">
+        <div class="workspace-heading">
+            <h2>Wrapped &amp; Topic Roadmap</h2>
+            <p>Switch between your interactive Wrapped summary and your full Topic Roadmap, then enter any Codeforces handle.</p>
+        </div>
+
+        <div class="mode-switcher" role="tablist" aria-label="Experience mode">
+            <button type="button" id="wrappedAppBtn" class="mode-btn active" onclick="setAppMode('wrapped')">
+                <span class="mode-icon">&#10022;</span> Wrapped
+            </button>
+            <button type="button" id="roadmapAppBtn" class="mode-btn" onclick="setAppMode('roadmap')">
+                <span class="mode-icon">&#10003;</span> Roadmap
+            </button>
+        </div>
 
     <div class="search-shell">
         <div class="search-row">
@@ -106,8 +152,6 @@
             </div>
         </div>
 
-
-        <!-- Need to be updated with the new version -->
         <div id="storyView">
             <div id="storyDots" class="story-dots"></div>
             <div id="cardWrap"></div>
@@ -118,12 +162,16 @@
             </div>
             <div class="kbd-hint">Tip: Use &larr; / &rarr; arrow keys or swipe cards</div>
         </div>
-        <!-- h -->
 
         <div id="bentoView"></div>
     </section>
 
     <section id="roadmapView"></section>
+    </main>
+
+    <footer class="site-footer">
+        Built for competitive programmers &middot; Powered by the Codeforces API
+    </footer>
 
     <!-- Scripts: order matters (all share one global scope) -->
     <script src="js/config.js"></script>
@@ -135,6 +183,7 @@
     <script src="js/render.js"></script>
     <script src="js/poster.js"></script>
     <script src="js/roadmap.js"></script>
+    <script src="js/hero.js"></script>
     <script src="js/main.js"></script>
 </body>
 

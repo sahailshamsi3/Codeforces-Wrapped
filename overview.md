@@ -18,7 +18,8 @@ files/
     ├── css/
     │   ├── base.css                  # CSS variables, reset, ambient background, header
     │   ├── components.css            # Inputs, buttons, search panel, loader, topbar, segmented controls
-    │   └── cards.css                 # Story/Bento views, cards, bar charts, heatmap, hour chart, duel grid, roadmap styles
+    │   ├── cards.css                 # Story/Bento views, cards, bar charts, heatmap, hour chart, duel grid, roadmap styles
+    │   └── hero.css                  # Opening curtain, hero split layout, ASCII sphere, what-we-do strip, scroll reveals
     └── js/                           # Global-scope scripts (loaded sequentially in index.html)
         ├── config.js                 # Constants (DAY, ALL_TAGS, RANK_THEMES) and shared state
         ├── utils.js                  # DOM/formatting helpers, rank theming, UI toggles
@@ -29,6 +30,7 @@ files/
         ├── render.js                 # Card markup, Story/Bento view switching, animations, confetti
         ├── poster.js                 # 1080×1350 PNG poster canvas renderer and share link copier
         ├── roadmap.js                # Topic Roadmap view, tag grouping, completion tracking, and filters
+        ├── hero.js                   # Rotating 3D ASCII sphere animation, scroll reveals, and hero CTA helpers
         └── main.js                   # Keyboard/touch/click listeners and URL query param startup
 ```
 
