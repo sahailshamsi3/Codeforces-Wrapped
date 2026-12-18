@@ -30,3 +30,11 @@ Hmm there are quite lot to do in this update -> {update-5}
 1. Yep -> the first thing is <-> remove the roadmap -> thing from the below {wrapped and roadmap -> section } , {just wrapped will be enough} -> And we gotta make the wrapped thing more informative than randomized -> {Also remove story and dashboard options -> Just direct show the story mode -> {include some animations in that also -> And the important thing is <-> The color will be changing according to users current rating -> {newbie -> silver,pupil -> dark green} -> But what I want is the color for newbie is not so engaging -> {give all colors and bright glow such that the users get an impression -> {Not onlu for newbie -> include this for other rank's }}}}.
 
 2. And there is anothet last thing what I want you to do is -> chnage the ui/ux design -> of the website into the screenshot that I have attached in the message -> {make the similar to that -> But keep the sphere -> {Give it an good glow -> it should look premium}}. That's it for this update -> {All the best}.
+
+
+
+Update-6 : status [Completed]
+
+1. There are many unnessary things in wrapped section , remove contest momentum.peak focus clock , pending upsolves and problems for you -> {Remove all these cards from the wrapped section} -> And add something more informative and engaging cards in it -> also make sure to remove the 30 days 60 days etc options -> only keep full career option {Don't showcase it -> If user type their handle -> show they're whole <-> No more clarifications on that is needed.}
+
+For this update -> this is enough {IG.}

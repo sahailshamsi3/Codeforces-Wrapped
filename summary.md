@@ -46,3 +46,8 @@ This document summarizes everything built and updated in **ProSolve** so far.
 - **Redesigned Opening UI/UX** (`index.html`, `hero.css`, `hero.js`): Added a minimalist top nav, condensed display typography (*"SOLVE WITH PRECISION"*), a tilted 3D showcase card housing the glowing ASCII sphere, a right-edge vertical scroll rail, and a **Three.js** 3D stardust particle canvas.
 - **Wrapped-Only Middle Section (Direct Story Mode)**: Removed the Roadmap switcher and Story/Dashboard toggle so Wrapped launches directly in Story Mode with smooth animations.
 - **Deterministic Recommendations & Rank Glow**: Replaced random recommendation shuffling with deterministic `Next 4` pagination (`recommendations.js`) and upgraded `RANK_THEMES` + `--accent-glow` (`config.js`, `utils.js`, `cards.css`) so every rank—including luminous silver-cyan for `newbie`—has a bright, engaging glow.
+
+### 7. Update-6 — Streamlined Full-Career Wrapped & Informative Cards
+- Removed the period selector (`30 / 60 / 90 days / Full career`) from the UI so typing a handle immediately shows the user's **Full Career** Wrapped (`rangeDays = 0`).
+- Removed **Contest Momentum**, **Peak Focus Clock**, **Pending Upsolves**, and **Problems For You** cards.
+- Added **Growth Trajectory** (early vs. recent solved rating & contest peak), **Topic Mastery Coverage** (`X / 31` Codeforces tags), and **Language Footprint** (submission language breakdown).

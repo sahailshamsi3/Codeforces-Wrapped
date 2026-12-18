@@ -27,8 +27,8 @@ let runId = 0;
 let cachedProblemset = null;
 let lastSummary = null;
 
-// Period selector state: 30, 60, 90, or 0 = full career
-let rangeDays = 30;
+// Full career mode (0 = full career)
+let rangeDays = 0;
 const bundleCache = {};
 
 // Practice plan state

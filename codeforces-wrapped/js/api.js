@@ -55,33 +55,9 @@ async function getWrap() {
 
         const url = new URL(location.href);
         url.searchParams.set("handle", main.info.handle);
-        url.searchParams.set("range", rangeDays);
         history.replaceState(null, "", url);
 
-        const ok = buildExperience(main, rival);
-        if (!ok) return;
-
-        // Background: build the practice plan and add the card when ready
-        recPage = { weak: 0, level: 0, explore: 0 };
-        getRecommendations(main.subs, main.info).then(recs => {
-            if (myRun !== runId || !recs || !cards.length) return;
-            if (!Object.values(recs).some(a => a.length)) return;
-            recPools = recs;
-            pickRecs();
-
-            const recCard = {
-                label: "Try These Next",
-                badge: "Practice Plan",
-                value: "Problems For You",
-                small: true,
-                wide: true,
-                dynamic: recInnerHtml,
-                detail: "Picked from the Codeforces problemset. You have never submitted any of these."
-            };
-            const idx = cards.findIndex(c => c.label === "Untouched Topics");
-            cards.splice(idx < 0 ? cards.length - 1 : idx, 0, recCard);
-            renderCurrentView();
-        });
+        buildExperience(main, rival);
     } catch (err) {
         console.error(err);
         setMessage("Could not load handle: " + err.message);

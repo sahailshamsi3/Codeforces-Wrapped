@@ -16,18 +16,21 @@ function buildExperience(mainBundle, rivalBundle) {
     const { subs, A, probList, solvedList, accepted, hardest, hardestItem, firstTryRate, contests, delta, bestRank, now, monthAgo, spanDays } = S;
     const topTag = A.tagList.filter(t => t.solved).sort((a, b) => b.solved - a.solved)[0];
 
-    // Habits & heatmap
-    const dayCount = {}, weekday = Array(7).fill(0), hours = Array(24).fill(0);
+    // Habits, heatmap & languages
+    const dayCount = {}, hours = Array(24).fill(0), langs = {};
     for (const s of subs) {
         const k = dayKey(s.creationTimeSeconds);
         dayCount[k] = (dayCount[k] || 0) + 1;
         const d = new Date(s.creationTimeSeconds * 1000);
-        weekday[d.getDay()]++;
         hours[d.getHours()]++;
+        if (s.programmingLanguage) langs[s.programmingLanguage] = (langs[s.programmingLanguage] || 0) + 1;
     }
     const bestHour = hours.indexOf(Math.max(...hours));
-    const bestWd = weekday.indexOf(Math.max(...weekday));
-    const wdNames = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
+    const langRows = Object.entries(langs).sort((a, b) => b[1] - a[1]).slice(0, 4).map(([name, n]) => ({
+        name, pct: pct(n, subs.length), num: `${pct(n, subs.length)}%`, cls: ""
+    }));
+    const solvedTopicList = A.tagList.filter(t => t.solved > 0).sort((a, b) => b.solved - a.solved);
+    const topicCoveragePct = pct(solvedTopicList.length, ALL_TAGS.length);
 
     const heat = [];
     let streak = 0, longest = 0, activeDays = 0;
@@ -63,7 +66,6 @@ function buildExperience(mainBundle, rivalBundle) {
         MEMORY_LIMIT_EXCEEDED: "Memory Limit", COMPILATION_ERROR: "Compile Error", IDLENESS_LIMIT_EXCEEDED: "Idleness"
     };
     const failTotal = subs.length - accepted;
-    const heartbreaks = probList.filter(x => !x.solved && x.attempts >= 2).sort((a, b) => b.attempts - a.attempts).slice(0, 3);
 
     const vTip = !vList.length ? "Zero failed submissions. Clean sweep!"
         : vList[0][0] === "TIME_LIMIT_EXCEEDED" ? "Most fails were TLE: double-check time complexity & fast I/O."
@@ -134,16 +136,16 @@ function buildExperience(mainBundle, rivalBundle) {
                 : ""
         },
         {
-            label: "Contest Momentum",
-            badge: contests.length ? `${contests.length} rated` : "Practice Mode",
-            value: contests.length ? (delta >= 0 ? `+${delta}` : `${delta}`) : "0",
-            tone: contests.length ? (delta >= 0 ? "good" : "bad") : "",
-            detail: contests.length
-                ? `Net rating change across ${contests.length} rated contest${contests.length > 1 ? "s" : ""}.${bestRank ? ` Best rank: #${bestRank}.` : ""}`
-                : `No rated contests entered ${periodText()}.`,
-            tip: ratingShift !== null
-                ? `Practice difficulty shift: average solved rating moved from ${avg(r1)} (first half) to ${avg(r2)} (second half) of this period.`
-                : "Compete in at least one rated round to track your contest delta!"
+            label: "Growth Trajectory",
+            badge: info.maxRating ? `Peak ${info.maxRating}` : "Career Progression",
+            value: ratingShift !== null ? (ratingShift >= 0 ? `+${ratingShift}` : `${ratingShift}`) : (info.rating || "Unrated"),
+            tone: ratingShift !== null ? (ratingShift >= 0 ? "good" : "bad") : "",
+            detail: ratingShift !== null
+                ? `Average solved problem rating shifted from ${avg(r1)} (early career) to ${avg(r2)} (recent career).`
+                : `Current rating: ${info.rating || "Unrated"}${info.maxRating ? ` (peak ${info.maxRating})` : ""}.`,
+            tip: contests.length
+                ? `Competed in ${contests.length} rated contest${contests.length > 1 ? "s" : ""}${bestRank ? ` with a best rank of #${bestRank}` : ""}.`
+                : "Enter rated contests to track your official Codeforces rating curve."
         },
         {
             label: "Consistency Grid",
@@ -154,11 +156,23 @@ function buildExperience(mainBundle, rivalBundle) {
             tip: spanDays > 90 ? "Grid shows your latest 90 days. Hover a square for details." : "Hover any square to inspect that day's submission count."
         },
         {
-            label: "Peak Focus Clock",
-            badge: wdNames[bestWd],
-            value: hourLabel(bestHour),
-            html: hourHtml,
-            detail: `Your sharpest hour of the day, with ${wdNames[bestWd]} as your heaviest coding day.`
+            label: "Topic Mastery Coverage",
+            badge: `${topicCoveragePct}% of CF tags`,
+            value: `${solvedTopicList.length} / ${ALL_TAGS.length}`,
+            html: solvedTopicList.length ? barsHtml(solvedTopicList.slice(0, 4).map(t => ({
+                name: t.name, pct: Math.min(100, Math.round(t.solved * 100 / solvedTopicList[0].solved)), num: `${t.solved} AC`, cls: "good"
+            }))) : "",
+            detail: `You have solved problems across ${solvedTopicList.length} of ${ALL_TAGS.length} Codeforces topics.`,
+            tip: solvedTopicList[0] ? `Most practiced topic: ${esc(solvedTopicList[0].name)} (${solvedTopicList[0].solved} solved).` : ""
+        },
+        {
+            label: "Language Footprint",
+            badge: `${Object.keys(langs).length} language${Object.keys(langs).length === 1 ? "" : "s"}`,
+            value: langRows[0] ? esc(langRows[0].name) : "N/A",
+            small: true,
+            html: langRows.length ? barsHtml(langRows) : "",
+            detail: `Primary submission language across ${subs.length.toLocaleString()} career submissions.`,
+            tip: contests.length ? `Rated contests entered: ${contests.length}${bestRank ? ` · Best rank #${bestRank}` : ""}.` : "Ready for your next rated contest."
         },
         {
             label: "Strongest Topics",
@@ -197,21 +211,6 @@ function buildExperience(mainBundle, rivalBundle) {
             tip: vTip
         }
     ];
-
-    if (heartbreaks.length) {
-        cards.push({
-            label: "Pending Upsolves",
-            badge: `${heartbreaks.length} unfinished`,
-            value: "Almost Had It",
-            small: true,
-            html: '<ul class="list">' + heartbreaks.map(x =>
-                `<li>
-          <a target="_blank" rel="noopener" href="https://codeforces.com/problemset/problem/${x.p.contestId}/${x.p.index}">${esc((x.p.contestId || "") + x.p.index + " · " + x.p.name)}</a>
-          <small>${x.attempts} attempts without AC${x.p.rating ? " &middot; Rating " + x.p.rating : ""}</small>
-        </li>`).join("") + '</ul>',
-            detail: "High-effort problems you haven't cracked yet. Read the editorial & finish these first!"
-        });
-    }
 
     if (rivalBundle) {
         const R = summarizeUser(rivalBundle);
@@ -257,7 +256,7 @@ function buildExperience(mainBundle, rivalBundle) {
             wide: true,
             celebrate: true,
             detail: "Forged from your top topic, peak coding hour, accuracy, and verdict signature.",
-            tip: "Click 'Download PNG' above to save your Wrapped poster, or switch to Dashboard to view everything at once!"
+            tip: "Click 'Download PNG' above to save your Wrapped poster, or click 'GET STARTED' for your adaptive Practice Sheet!"
         }
     );
 
