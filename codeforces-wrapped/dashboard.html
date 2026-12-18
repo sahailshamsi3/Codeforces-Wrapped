@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Dashboard &mdash; ProSolve</title>
+    <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Space+Grotesk:wght@600;700&display=swap"
+        rel="stylesheet" />
+
+    <link rel="stylesheet" href="css/base.css" />
+    <link rel="stylesheet" href="css/components.css" />
+    <link rel="stylesheet" href="css/dashboard.css" />
+</head>
+
+<body class="dash-page">
+    <div class="ambient">
+        <div class="orb one"></div>
+        <div class="orb two"></div>
+    </div>
+
+    <div class="dash-shell">
+        <!-- Sidebar Navigation (4 Redirections + Home/Sheet) -->
+        <aside class="dash-sidebar">
+            <div class="dash-brand-row">
+                <a href="index.html" class="dash-brand">PROSOLVE</a>
+                <span id="dashTrackBadge" class="dash-track-pill">ICPC</span>
+            </div>
+
+            <nav class="dash-nav" aria-label="Dashboard sections">
+                <button type="button" class="dash-nav-btn active" data-tab="overview" onclick="setDashTab('overview')">
+                    <span>&#9673;</span> Dashboard
+                </button>
+                <button type="button" class="dash-nav-btn" data-tab="profile" onclick="setDashTab('profile')">
+                    <span>&#9670;</span> Profile
+                </button>
+                <button type="button" class="dash-nav-btn" data-tab="contest" onclick="setDashTab('contest')">
+                    <span>&#9733;</span> Contest
+                </button>
+                <button type="button" class="dash-nav-btn" data-tab="community" onclick="setDashTab('community')">
+                    <span>&#9998;</span> Community
+                </button>
+                <button type="button" class="dash-nav-btn" data-tab="settings" onclick="setDashTab('settings')">
+                    <span>&#9881;</span> Settings
+                </button>
+            </nav>
+
+            <div class="dash-sidebar-footer">
+                <a id="openSheetLink" href="sheet.html" class="dash-ext-link">Open Practice Sheet &rarr;</a>
+                <a href="index.html" class="dash-ext-link muted">&larr; Back to Home</a>
+            </div>
+        </aside>
+
+        <!-- Main Workspace -->
+        <main class="dash-main">
+            <header class="dash-topbar">
+                <div class="profile-pill">
+                    <img id="dashAvatar" class="avatar" alt="Avatar" src="" />
+                    <div class="profile-meta">
+                        <strong id="dashHandle">-</strong>
+                        <span id="dashRank">-</span>
+                    </div>
+                </div>
+                <div class="dash-top-actions">
+                    <span id="dashSyncStatus" class="dash-sync-label">Cached</span>
+                    <button type="button" id="dashRefreshBtn" class="secondary" onclick="refreshDashboardCF()">Refresh CF</button>
+                </div>
+            </header>
+
+            <section id="dashContent" class="dash-content"></section>
+        </main>
+    </div>
+
+    <script src="js/problem_db.js"></script>
+    <script src="js/dashboard.js"></script>
+</body>
+
+</html>

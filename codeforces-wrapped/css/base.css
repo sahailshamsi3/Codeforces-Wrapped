@@ -1,16 +1,16 @@
 /* ===== Base: variables, reset, page background, header ===== */
 :root {
-    --bg: #0b0f17;
-    --panel: rgba(17, 23, 36, 0.78);
-    --panel-solid: #111724;
-    --border: rgba(148, 163, 184, 0.14);
-    --text: #f1f5f9;
-    --muted: #94a3b8;
-    --accent: #34d399;
-    --accent-soft: rgba(52, 211, 153, 0.14);
-    --accent-glow: rgba(52, 211, 153, 0.4);
-    --accent-2: #60a5fa;
-    --good: #34d399;
+    --bg: #102119;
+    --panel: rgba(22, 40, 30, 0.78);
+    --panel-solid: #16281e;
+    --border: rgba(243, 232, 210, 0.16);
+    --text: #f3e8d2;
+    --muted: #a7b8ad;
+    --accent: #d99b52;
+    --accent-soft: rgba(217, 155, 82, 0.18);
+    --accent-glow: rgba(217, 155, 82, 0.42);
+    --accent-2: #e8b87d;
+    --good: #6ee7b7;
     --bad: #f87171;
     --warn: #fbbf24;
     --radius: 18px;
@@ -40,8 +40,10 @@ body {
     pointer-events: none;
     z-index: -2;
     overflow: hidden;
-    background-image: radial-gradient(rgba(148, 163, 184, 0.08) 1px, transparent 1px);
-    background-size: 28px 28px;
+    background-image:
+        linear-gradient(rgba(243, 232, 210, 0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(243, 232, 210, 0.04) 1px, transparent 1px);
+    background-size: 36px 36px;
 }
 
 .orb {

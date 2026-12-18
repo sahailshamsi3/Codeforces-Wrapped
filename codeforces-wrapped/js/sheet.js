@@ -1,5 +1,6 @@
 /* ===== Personalized Practice Engine (uses PROBLEM_DB + Codeforces API) ===== */
-const AUTO_REFRESH_SEC = 45;
+const CACHE_KEY = "prosolve_user_cache_v1";
+const PROFILE_KEY = "prosolve_profile_v1";
 const ALL_CF_TAGS = [
     "implementation", "math", "greedy", "dp", "data structures", "brute force", "constructive algorithms",
     "graphs", "sortings", "binary search", "dfs and similar", "trees", "strings", "number theory", "combinatorics",
@@ -11,8 +12,6 @@ let sheetView = "personal"; // "personal" | "db"
 let activeDbSection = "all";
 let dbSearchQuery = "";
 let userPlan = null; // populated after handle analysis
-let syncCountdown = AUTO_REFRESH_SEC;
-let syncTimerId = null;
 let isSyncing = false;
 
 function escHtml(s) {
@@ -36,24 +35,13 @@ function ratingClass(r) {
     return "r-red";
 }
 
-function startAutoRefresh() {
+function showSyncPill(label) {
     const pill = document.getElementById("autoSyncPill");
     const txt = document.getElementById("autoSyncText");
-    pill.style.display = "inline-flex";
-    syncCountdown = AUTO_REFRESH_SEC;
-    txt.textContent = `Auto-sync in ${syncCountdown}s`;
-
-    if (syncTimerId) clearInterval(syncTimerId);
-    syncTimerId = setInterval(() => {
-        if (!userPlan || isSyncing) return;
-        syncCountdown--;
-        if (syncCountdown <= 0) {
-            syncCountdown = AUTO_REFRESH_SEC;
-            analyzeAndBuildSheet(true);
-        } else {
-            txt.textContent = `Auto-sync in ${syncCountdown}s`;
-        }
-    }, 1000);
+    if (pill && txt) {
+        pill.style.display = "inline-flex";
+        txt.textContent = label;
+    }
 }
 
 function setSheetView(view) {
@@ -248,11 +236,20 @@ async function analyzeAndBuildSheet(silent = false) {
         url.searchParams.set("handle", userPlan.info.handle);
         history.replaceState(null, "", url);
 
-        const nowStr = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", second: "2-digit" });
+        const nowStr = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
         msg.style.color = "var(--good)";
-        msg.textContent = `Synced ${userPlan.info.handle} (rating ${userPlan.currRating}) at ${nowStr}. Auto-refreshes every ${AUTO_REFRESH_SEC}s.`;
+        msg.textContent = `Synced ${userPlan.info.handle} (rating ${userPlan.currRating}) at ${nowStr}.`;
 
-        startAutoRefresh();
+        try {
+            localStorage.setItem(CACHE_KEY, JSON.stringify({
+                handle: userPlan.info.handle,
+                info: infoRes.result[0],
+                subs: statusRes.result,
+                fetchedAt: Date.now()
+            }));
+        } catch (e) { }
+
+        showSyncPill(`Synced ${nowStr}`);
         if (!silent) setSheetView("personal");
         else renderCurrentSheetView();
     } catch (err) {
@@ -433,12 +430,29 @@ document.getElementById("dbSearch").addEventListener("input", e => {
     renderDbView();
 });
 
-// Startup
+// Startup: use cached CF data if available to avoid lag
 const initParams = new URLSearchParams(location.search);
-const initHandle = initParams.get("handle");
+let initHandle = initParams.get("handle");
+if (!initHandle) {
+    try {
+        const prof = JSON.parse(localStorage.getItem(PROFILE_KEY) || "null");
+        if (prof && prof.handle) initHandle = prof.handle;
+    } catch (e) { }
+}
 if (initHandle) {
     document.getElementById("sheetHandle").value = initHandle;
-    analyzeAndBuildSheet();
+    try {
+        const cached = JSON.parse(localStorage.getItem(CACHE_KEY) || "null");
+        if (cached && cached.handle && cached.handle.toLowerCase() === initHandle.toLowerCase() && cached.info && cached.subs) {
+            userPlan = buildPersonalizedPlan(cached.info, cached.subs);
+            showSyncPill("Cached");
+            setSheetView("personal");
+        } else {
+            analyzeAndBuildSheet();
+        }
+    } catch (e) {
+        analyzeAndBuildSheet();
+    }
 } else {
     renderCurrentSheetView();
     document.getElementById("sheetHandle").focus();

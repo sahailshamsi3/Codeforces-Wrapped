@@ -51,3 +51,9 @@ This document summarizes everything built and updated in **ProSolve** so far.
 - Removed the period selector (`30 / 60 / 90 days / Full career`) from the UI so typing a handle immediately shows the user's **Full Career** Wrapped (`rangeDays = 0`).
 - Removed **Contest Momentum**, **Peak Focus Clock**, **Pending Upsolves**, and **Problems For You** cards.
 - Added **Growth Trajectory** (early vs. recent solved rating & contest peak), **Topic Mastery Coverage** (`X / 31` Codeforces tags), and **Language Footprint** (submission language breakdown).
+
+### 8. Update-7 — Onboarding Flow, Dashboard Hub, Zero-Lag Caching & Forest/Cream Palette
+- **Warm Forest & Cream Palette** (`css/base.css`, `css/hero.css`): Updated theme tokens to deep forest green (`#102119`), warm cream (`#f3e8d2`), and cork-gold (`#d99b52`) inspired by the `oryzo.ai` reference.
+- **Sign-In & Onboarding** (`onboarding.html`, `css/onboarding.css`, `js/onboarding.js`): **GET STARTED** now routes to `onboarding.html`, verifying the Codeforces handle, auto-redirecting returning users to `dashboard.html`, and guiding new users through track selection (**ICPC** / **DSA** / **Upskill**), Dream Rating or Dream Company & Role, and discovery source (*YouTube, Scaler, etc.*).
+- **Dashboard Hub** (`dashboard.html`, `css/dashboard.css`, `js/dashboard.js`): Features 4 redirections (**Profile**, **Contest**, **Community**, **Settings**), a **16-Week Problem-Solved Heatmap**, and a track-tailored **Daily Mission**.
+- **Eliminated Sync Lag** (`js/sheet.js`, `js/dashboard.js`): Removed the continuous 45s polling timer and switched to `localStorage` caching (`prosolve_user_cache_v1`) with manual **Refresh CF**.

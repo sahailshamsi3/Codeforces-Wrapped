@@ -38,3 +38,33 @@ Update-6 : status [Completed]
 1. There are many unnessary things in wrapped section , remove contest momentum.peak focus clock , pending upsolves and problems for you -> {Remove all these cards from the wrapped section} -> And add something more informative and engaging cards in it -> also make sure to remove the 30 days 60 days etc options -> only keep full career option {Don't showcase it -> If user type their handle -> show they're whole <-> No more clarifications on that is needed.}
 
 For this update -> this is enough {IG.}
+
+
+Update-7 : status [Completed]
+**Here we are gonna focus implementing thing's -> from the idea -> {The actual thing that is gonna help the users accross -> {The world} }.**
+
+1. The purpose of ProSolve  is make everything in handy --> for the beginner - pro solvers , they will have an context of what is to be done , rather than solving some random problems, there might three categories of user || programmers , 
+(1) For preparing to ICPC  —> speedy in hand
+(2) For preparing DSA —> Interview point of view
+(3) Just to improve their problem solving skill —> How to do better in upcoming contest
+, There comes ProSolve , it will customise everything according to user needs .
+
+-> well the above statement/point -> is the target users {categories}-> 
+
+Hmm the thing i want in this update is -> We gotta change the entire -> get started thing 
+
+-> After we integrate the database -> {We can add one thing before after the user clicks get started -> {Will be asked to sign/up -> using his codeforces handle -> {If his data is in the database -> Then there will be no issue's -> {We just have to redirect him to the dashboard{I will cover this} , Hmm if the user is new {will be asked some question => Like what is his intention's {For ref -> Go for the first point begining -> {we gotta catagorise them{ICPC,DSA,Upskill} and also more question will be asked to customize the recommendation system -> like --> their dream rating if intrested in Icpc or upskill ,and if DSA {track} -> ask for dream company and role they wanna crack {And include options in these questions {Almost everything}} }} }}}
+
+-> and also include this question -> How did they came to know about us -> {yt,scaler,etc..} 
+Hmm that's pretty much -> 
+
+
+2. Let's move to the thing after the user handle has been taken -> {or already logined and stored in localstorage of the browser hence the user will be directly logined to the dashboard -> {U got that right --> } } , The whole interface should be having Dashboard -> while the user finally logins -> and -> {He should have four different options of redirection -> {Profile,Contest,Community,Settings}} -> For now just create all these stuffs and we will move forward 
+
+3. Andf one more thing is -> In dashboard the user will have -> His heatmap {problem solved ones} -> and also the Daily mission for the user -> {I hope that is enough in this update.}
+
+4. There is some lag's in the webapp -> {Due to continuos sync -> {Which is disturbing the users {Even me}}}
+
+5. Also use that attached screenshot as reference for color combination -> {Which will be updated in future anyway} 
+
+6. Final thing is to push to github {Master branch}.

@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Get Started &mdash; ProSolve</title>
+    <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Space+Grotesk:wght@600;700&display=swap"
+        rel="stylesheet" />
+
+    <link rel="stylesheet" href="css/base.css" />
+    <link rel="stylesheet" href="css/components.css" />
+    <link rel="stylesheet" href="css/onboarding.css" />
+</head>
+
+<body class="onboard-page">
+    <div class="ambient">
+        <div class="orb one"></div>
+        <div class="orb two"></div>
+    </div>
+
+    <nav class="onboard-nav">
+        <a href="index.html" class="back-link">&larr; Back to Home</a>
+        <span class="onboard-brand">PROSOLVE</span>
+    </nav>
+
+    <main class="onboard-card">
+        <!-- Step 1: Codeforces Handle Sign-In / Sign-Up -->
+        <section id="stepHandle" class="onboard-step active">
+            <div class="eyebrow">Step 1 of 2 &middot; Account</div>
+            <h1>Sign in with Codeforces</h1>
+            <p class="onboard-sub">
+                Enter your Codeforces handle. Returning users go straight to their Dashboard; new users get a 20-second track setup.
+            </p>
+
+            <div class="onboard-input-group">
+                <input id="cfHandleInput" placeholder="Your Codeforces handle (e.g. tourist)" autocomplete="off" />
+                <button type="button" id="verifyHandleBtn" class="primary" onclick="verifyAndContinue()">Continue &rarr;</button>
+            </div>
+
+            <div class="demo-chips" style="margin-top:14px;">
+                <span>Quick test:</span>
+                <button type="button" class="demo-chip" onclick="fillHandle('tourist')">tourist</button>
+                <button type="button" class="demo-chip" onclick="fillHandle('jiangly')">jiangly</button>
+            </div>
+
+            <div id="handleMsg" class="onboard-msg" role="alert"></div>
+        </section>
+
+        <!-- Step 2: New User Customization Questionnaire -->
+        <section id="stepQuestions" class="onboard-step">
+            <div class="eyebrow">Step 2 of 2 &middot; Personalize ProSolve</div>
+            <h1>Customize your path, <span id="onboardUserLabel">coder</span></h1>
+            <p class="onboard-sub">
+                Tell us what you are aiming for so ProSolve can tailor your Daily Mission, Practice Sheet, and Dashboard.
+            </p>
+
+            <!-- Q1: Track -->
+            <div class="q-block">
+                <label class="q-label">1. What is your primary goal?</label>
+                <div class="track-grid" id="trackOptions">
+                    <button type="button" class="track-card active" data-track="ICPC">
+                        <strong>ICPC</strong>
+                        <span>Speed, team strategy &amp; contest execution</span>
+                    </button>
+                    <button type="button" class="track-card" data-track="DSA">
+                        <strong>DSA</strong>
+                        <span>Interview preparation &amp; core patterns</span>
+                    </button>
+                    <button type="button" class="track-card" data-track="Upskill">
+                        <strong>Upskill</strong>
+                        <span>Improve problem-solving &amp; contest rating</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Q2A: ICPC / Upskill -->
+            <div id="cpQuestions" class="q-conditional">
+                <div class="q-block">
+                    <label class="q-label">2. What is your dream Codeforces rating?</label>
+                    <div class="option-pills" id="dreamRatingOptions">
+                        <button type="button" class="opt-pill" data-val="1200">Pupil (1200+)</button>
+                        <button type="button" class="opt-pill" data-val="1400">Specialist (1400+)</button>
+                        <button type="button" class="opt-pill active" data-val="1600">Expert (1600+)</button>
+                        <button type="button" class="opt-pill" data-val="1900">Candidate Master (1900+)</button>
+                        <button type="button" class="opt-pill" data-val="2100">Master (2100+)</button>
+                        <button type="button" class="opt-pill" data-val="2400">Grandmaster (2400+)</button>
+                    </div>
+                </div>
+
+                <div class="q-block">
+                    <label class="q-label">3. Daily practice commitment?</label>
+                    <div class="option-pills" id="timeOptions">
+                        <button type="button" class="opt-pill" data-val="30-45 min">30&ndash;45 min</button>
+                        <button type="button" class="opt-pill active" data-val="1-2 hrs">1&ndash;2 hours</button>
+                        <button type="button" class="opt-pill" data-val="2-4 hrs">2&ndash;4 hours</button>
+                        <button type="button" class="opt-pill" data-val="4+ hrs">4+ hours</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Q2B: DSA -->
+            <div id="dsaQuestions" class="q-conditional" style="display:none;">
+                <div class="q-block">
+                    <label class="q-label">2. Dream company you want to crack?</label>
+                    <div class="option-pills" id="dreamCompanyOptions">
+                        <button type="button" class="opt-pill active" data-val="Google">Google</button>
+                        <button type="button" class="opt-pill" data-val="Meta">Meta</button>
+                        <button type="button" class="opt-pill" data-val="Amazon">Amazon</button>
+                        <button type="button" class="opt-pill" data-val="Microsoft">Microsoft</button>
+                        <button type="button" class="opt-pill" data-val="Apple">Apple</button>
+                        <button type="button" class="opt-pill" data-val="Netflix">Netflix</button>
+                        <button type="button" class="opt-pill" data-val="Atlassian / Uber / Stripe">Atlassian / Uber / Stripe</button>
+                        <button type="button" class="opt-pill" data-val="Top Startups / Quant">Top Startups / Quant</button>
+                        <button type="button" class="opt-pill" data-val="Other">Other</button>
+                    </div>
+                </div>
+
+                <div class="q-block">
+                    <label class="q-label">3. Target role?</label>
+                    <div class="option-pills" id="dreamRoleOptions">
+                        <button type="button" class="opt-pill active" data-val="SDE-1 / New Grad">SDE-1 / New Grad</button>
+                        <button type="button" class="opt-pill" data-val="SDE-2 / Mid-Level">SDE-2 / Mid-Level</button>
+                        <button type="button" class="opt-pill" data-val="Senior / Staff SWE">Senior / Staff SWE</button>
+                        <button type="button" class="opt-pill" data-val="Backend Engineer">Backend Engineer</button>
+                        <button type="button" class="opt-pill" data-val="Full-Stack Engineer">Full-Stack Engineer</button>
+                        <button type="button" class="opt-pill" data-val="ML / AI Engineer">ML / AI Engineer</button>
+                        <button type="button" class="opt-pill" data-val="SWE Intern">SWE Intern</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Q4: Discovery Source -->
+            <div class="q-block">
+                <label class="q-label">4. How did you come to know about us?</label>
+                <div class="option-pills" id="sourceOptions">
+                    <button type="button" class="opt-pill active" data-val="YouTube">YouTube</button>
+                    <button type="button" class="opt-pill" data-val="Scaler">Scaler</button>
+                    <button type="button" class="opt-pill" data-val="Codeforces Blog">Codeforces Blog</button>
+                    <button type="button" class="opt-pill" data-val="LinkedIn">LinkedIn</button>
+                    <button type="button" class="opt-pill" data-val="X / Twitter">X / Twitter</button>
+                    <button type="button" class="opt-pill" data-val="Reddit / Discord">Reddit / Discord</button>
+                    <button type="button" class="opt-pill" data-val="Friend / College">Friend / College</button>
+                    <button type="button" class="opt-pill" data-val="Google Search">Google Search</button>
+                </div>
+            </div>
+
+            <div class="onboard-actions">
+                <button type="button" class="secondary" onclick="backToHandle()">&larr; Change Handle</button>
+                <button type="button" id="finishOnboardBtn" class="primary" onclick="finishOnboarding()">Launch Dashboard &rarr;</button>
+            </div>
+        </section>
+    </main>
+
+    <script src="js/onboarding.js"></script>
+</body>
+
+</html>
