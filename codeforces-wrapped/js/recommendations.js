@@ -64,12 +64,10 @@ async function getRecommendations(allSubs, info) {
 
 function pickRecs() {
     for (const k of Object.keys(recPools)) {
-        const arr = recPools[k].slice();
-        for (let i = arr.length - 1; i > 0; i--) {
-            const j = Math.floor(Math.random() * (i + 1));
-            [arr[i], arr[j]] = [arr[j], arr[i]];
-        }
-        recPick[k] = arr.slice(0, 4);
+        const arr = recPools[k];
+        if (!arr.length) { recPick[k] = []; continue; }
+        const start = (recPage[k] * 4) % arr.length;
+        recPick[k] = arr.slice(start, start + 4);
     }
 }
 
@@ -92,7 +90,7 @@ function recInnerHtml() {
     return `<div class="rec-tabs">
         <div class="segmented">${tabs.map(([k, l]) =>
         `<button type="button" class="${k === recTab ? "active" : ""}" onclick="setRecTab('${k}')">${l}</button>`).join("")}</div>
-        <button type="button" class="secondary shuffle" onclick="shuffleRec()">Shuffle</button>
+        <button type="button" class="secondary shuffle" onclick="shuffleRec()">Next 4 &rarr;</button>
     </div>
     <div class="rec-note">${notes[recTab]}</div>${list}`;
 }
@@ -101,4 +99,4 @@ function refreshRecBoxes() {
     document.querySelectorAll(".rec-box").forEach(el => { el.innerHTML = recInnerHtml(); });
 }
 function setRecTab(k) { recTab = k; refreshRecBoxes(); }
-function shuffleRec() { pickRecs(); refreshRecBoxes(); }
+function shuffleRec() { recPage[recTab] = (recPage[recTab] || 0) + 1; pickRecs(); refreshRecBoxes(); }

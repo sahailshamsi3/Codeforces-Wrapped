@@ -1,5 +1,5 @@
 /* ===== Personalized Practice Engine (uses PROBLEM_DB + Codeforces API) ===== */
-const SHEET_DONE_KEY = "cf_personalized_done_v1";
+const AUTO_REFRESH_SEC = 45;
 const ALL_CF_TAGS = [
     "implementation", "math", "greedy", "dp", "data structures", "brute force", "constructive algorithms",
     "graphs", "sortings", "binary search", "dfs and similar", "trees", "strings", "number theory", "combinatorics",
@@ -7,26 +7,13 @@ const ALL_CF_TAGS = [
     "games", "matrices", "flows", "string suffix structures", "graph matchings", "fft", "2-sat", "ternary search"
 ];
 
-let doneSet = loadDoneSet();
 let sheetView = "personal"; // "personal" | "db"
 let activeDbSection = "all";
 let dbSearchQuery = "";
 let userPlan = null; // populated after handle analysis
-
-function loadDoneSet() {
-    try {
-        const raw = localStorage.getItem(SHEET_DONE_KEY);
-        return new Set(raw ? JSON.parse(raw) : []);
-    } catch (e) {
-        return new Set();
-    }
-}
-
-function saveDoneSet() {
-    try {
-        localStorage.setItem(SHEET_DONE_KEY, JSON.stringify([...doneSet]));
-    } catch (e) { }
-}
+let syncCountdown = AUTO_REFRESH_SEC;
+let syncTimerId = null;
+let isSyncing = false;
 
 function escHtml(s) {
     return String(s).replace(/[&<>"']/g, m => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;", "'": "&#39;" }[m]));
@@ -49,16 +36,24 @@ function ratingClass(r) {
     return "r-red";
 }
 
-function updateDoneCounter() {
-    document.getElementById("sheetOverallCount").textContent = `${doneSet.size} done`;
-}
+function startAutoRefresh() {
+    const pill = document.getElementById("autoSyncPill");
+    const txt = document.getElementById("autoSyncText");
+    pill.style.display = "inline-flex";
+    syncCountdown = AUTO_REFRESH_SEC;
+    txt.textContent = `Auto-sync in ${syncCountdown}s`;
 
-function toggleProblemDone(id) {
-    if (doneSet.has(id)) doneSet.delete(id);
-    else doneSet.add(id);
-    saveDoneSet();
-    updateDoneCounter();
-    renderCurrentSheetView();
+    if (syncTimerId) clearInterval(syncTimerId);
+    syncTimerId = setInterval(() => {
+        if (!userPlan || isSyncing) return;
+        syncCountdown--;
+        if (syncCountdown <= 0) {
+            syncCountdown = AUTO_REFRESH_SEC;
+            analyzeAndBuildSheet(true);
+        } else {
+            txt.textContent = `Auto-sync in ${syncCountdown}s`;
+        }
+    }, 1000);
 }
 
 function setSheetView(view) {
@@ -199,6 +194,7 @@ function buildPersonalizedPlan(info, subs) {
         max200,
         min100,
         max100,
+        solvedIds,
         solvedCount: solvedIds.size,
         unsolvedAttempts: attemptedUnsolved.slice(0, 14),
         totalUnsolvedAttempts: attemptedUnsolved.length,
@@ -212,10 +208,12 @@ function buildPersonalizedPlan(info, subs) {
     };
 }
 
-async function analyzeAndBuildSheet() {
+async function analyzeAndBuildSheet(silent = false) {
+    if (isSyncing) return;
     const input = document.getElementById("sheetHandle");
     const btn = document.getElementById("analyzeBtn");
     const msg = document.getElementById("sheetStatusMsg");
+    const txt = document.getElementById("autoSyncText");
     const handle = input.value.trim();
 
     if (!handle) {
@@ -225,10 +223,15 @@ async function analyzeAndBuildSheet() {
         return;
     }
 
-    btn.disabled = true;
-    btn.textContent = "Analyzing...";
-    msg.style.color = "var(--muted)";
-    msg.textContent = `Fetching profile & submissions for ${handle}...`;
+    isSyncing = true;
+    if (!silent) {
+        btn.disabled = true;
+        btn.textContent = "Analyzing...";
+        msg.style.color = "var(--muted)";
+        msg.textContent = `Fetching profile & submissions for ${handle}...`;
+    } else if (txt) {
+        txt.textContent = "Syncing CF...";
+    }
 
     try {
         const [infoRes, statusRes] = await Promise.all([
@@ -245,25 +248,29 @@ async function analyzeAndBuildSheet() {
         url.searchParams.set("handle", userPlan.info.handle);
         history.replaceState(null, "", url);
 
+        const nowStr = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", second: "2-digit" });
         msg.style.color = "var(--good)";
-        msg.textContent = `Built personalized sheet for ${userPlan.info.handle} (rating ${userPlan.currRating}).`;
+        msg.textContent = `Synced ${userPlan.info.handle} (rating ${userPlan.currRating}) at ${nowStr}. Auto-refreshes every ${AUTO_REFRESH_SEC}s.`;
 
-        setSheetView("personal");
+        startAutoRefresh();
+        if (!silent) setSheetView("personal");
+        else renderCurrentSheetView();
     } catch (err) {
         msg.style.color = "var(--bad)";
         msg.textContent = "Could not load handle: " + err.message;
     } finally {
+        isSyncing = false;
         btn.disabled = false;
         btn.textContent = "Build My Sheet";
     }
 }
 
-function problemRowHtml(p, solvedOnCf = false) {
-    const isDone = solvedOnCf || doneSet.has(p.id);
+function problemRowHtml(p) {
+    const isDone = Boolean(userPlan && userPlan.solvedIds && userPlan.solvedIds.has(p.id));
     const url = problemUrl(p.id);
     const primaryTag = p.tags && p.tags.length ? p.tags[0] : "";
     return `<div class="problem-row ${isDone ? "is-done" : ""}">
-        <button type="button" class="prob-check-btn" onclick="toggleProblemDone('${escHtml(p.id)}')" aria-label="Toggle ${escHtml(p.id)}">${isDone ? "&#10003;" : ""}</button>
+        <span class="prob-status-dot" title="${isDone ? "Solved on Codeforces" : "Synced automatically from Codeforces"}">${isDone ? "&#10003;" : "&bull;"}</span>
         <div class="prob-id">${escHtml(p.id)}</div>
         <div class="prob-name-wrap">
             <a class="prob-link" href="${escHtml(url)}" target="_blank" rel="noopener">${escHtml(p.name)}</a>
@@ -427,7 +434,6 @@ document.getElementById("dbSearch").addEventListener("input", e => {
 });
 
 // Startup
-updateDoneCounter();
 const initParams = new URLSearchParams(location.search);
 const initHandle = initParams.get("handle");
 if (initHandle) {

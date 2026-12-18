@@ -1,15 +1,16 @@
 /* ===== Base: variables, reset, page background, header ===== */
 :root {
-    --bg: #070b14;
-    --panel: rgba(17, 25, 42, 0.72);
-    --panel-solid: #11192a;
-    --border: rgba(148, 163, 184, 0.16);
-    --text: #f8fafc;
+    --bg: #0b0f17;
+    --panel: rgba(17, 23, 36, 0.78);
+    --panel-solid: #111724;
+    --border: rgba(148, 163, 184, 0.14);
+    --text: #f1f5f9;
     --muted: #94a3b8;
-    --accent: #38bdf8;
-    --accent-soft: rgba(56, 189, 248, 0.16);
-    --accent-2: #818cf8;
-    --good: #4ade80;
+    --accent: #34d399;
+    --accent-soft: rgba(52, 211, 153, 0.14);
+    --accent-glow: rgba(52, 211, 153, 0.4);
+    --accent-2: #60a5fa;
+    --good: #34d399;
     --bad: #f87171;
     --warn: #fbbf24;
     --radius: 18px;
@@ -49,7 +50,7 @@ body {
     height: 520px;
     border-radius: 50%;
     filter: blur(110px);
-    opacity: 0.24;
+    opacity: 0.16;
     transition: background 0.8s ease;
     animation: floatOrb 16s ease-in-out infinite alternate;
 }

@@ -42,9 +42,9 @@ button:active:not(:disabled) {
 
 .primary {
     background: linear-gradient(135deg, var(--accent), var(--accent-2));
-    color: #06101f;
+    color: #04120d;
     font-weight: 700;
-    box-shadow: 0 8px 24px var(--accent-soft);
+    box-shadow: 0 6px 20px var(--accent-soft);
 }
 
 .primary:hover:not(:disabled) {

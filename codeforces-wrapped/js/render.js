@@ -15,32 +15,18 @@ function cardMarkup(c, extraClass = "") {
   </div>`;
 }
 
-function setMode(mode) {
-    viewMode = mode;
-    $("storyModeBtn").classList.toggle("active", mode === "story");
-    $("bentoModeBtn").classList.toggle("active", mode === "bento");
-    $("storyView").style.display = mode === "story" ? "block" : "none";
-    $("bentoView").classList.toggle("active", mode === "bento");
-    renderCurrentView();
-}
-
 function renderCurrentView() {
     if (!cards.length) return;
-    if (viewMode === "story") {
-        $("storyDots").innerHTML = cards.map((_, i) =>
-            `<div class="story-dot ${i < current ? "done" : i === current ? "active" : ""}" onclick="jumpCard(${i})"></div>`
-        ).join("");
-        const c = cards[current];
-        $("cardWrap").innerHTML = cardMarkup(c, navDir >= 0 ? "enter-next" : "enter-prev");
-        $("progress").textContent = `${current + 1} / ${cards.length}`;
-        $("prevBtn").disabled = current === 0;
-        $("nextBtn").disabled = current === cards.length - 1;
-        animateInside($("cardWrap"));
-        if (c.celebrate) fireConfetti();
-    } else {
-        $("bentoView").innerHTML = cards.map(c => cardMarkup(c)).join("");
-        animateInside($("bentoView"));
-    }
+    $("storyDots").innerHTML = cards.map((_, i) =>
+        `<div class="story-dot ${i < current ? "done" : i === current ? "active" : ""}" onclick="jumpCard(${i})"></div>`
+    ).join("");
+    const c = cards[current];
+    $("cardWrap").innerHTML = cardMarkup(c, navDir >= 0 ? "enter-next" : "enter-prev");
+    $("progress").textContent = `${current + 1} / ${cards.length}`;
+    $("prevBtn").disabled = current === 0;
+    $("nextBtn").disabled = current === cards.length - 1;
+    animateInside($("cardWrap"));
+    if (c.celebrate) fireConfetti();
     bindCardSpotlights();
 }
 

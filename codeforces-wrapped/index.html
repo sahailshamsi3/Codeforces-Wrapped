@@ -4,12 +4,12 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Codeforces Wrapped</title>
+    <title>ProSolve &mdash; Codeforces Wrapped &amp; Adaptive Practice</title>
     <link rel="icon" type="image/svg+xml" href="favicon.svg" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Space+Grotesk:wght@600;700&display=swap"
+        href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Space+Grotesk:wght@600;700&display=swap"
         rel="stylesheet" />
 
     <!-- Styles -->
@@ -21,9 +21,11 @@
 
 <body>
     <div class="opening-curtain" aria-hidden="true">
-        <span class="opening-curtain-text">Codeforces Wrapped</span>
+        <span class="opening-curtain-text">PROSOLVE</span>
     </div>
 
+    <!-- Three.js 3D Particle Canvas + Ambient Orbs -->
+    <canvas id="threeBg" aria-hidden="true"></canvas>
     <div class="ambient">
         <div class="orb one"></div>
         <div class="orb two"></div>
@@ -31,147 +33,164 @@
     <canvas id="confetti"></canvas>
     <canvas id="posterCanvas" width="1080" height="1350" style="display:none;"></canvas>
 
-    <!-- Opening Hero Section -->
-    <section class="hero-section" aria-label="Introduction">
-        <header class="hero-copy">
-            <div class="eyebrow">Competitive Insights</div>
-            <h1 class="hero-title">
-                <span class="line line-1">Codeforces</span>
-                <span class="line line-2">in Motion</span>
+    <!-- Minimalist Top Navigation Bar -->
+    <nav class="top-nav" aria-label="Primary navigation">
+        <div class="top-nav-left">
+            <a href="index.html" class="brand-mark">PROSOLVE</a>
+            <div class="nav-icons" aria-hidden="true">
+                <a href="sheet.html" title="Practice Sheet">&#9670;</a>
+                <a href="#workspaceSection" title="Codeforces Wrapped">&#9673;</a>
+            </div>
+        </div>
+        <div class="top-nav-right">
+            <a href="#workspaceSection" class="nav-link">WRAPPED</a>
+            <a href="sheet.html" class="nav-link">PRACTICE SHEET</a>
+            <a href="#aboutSection" class="nav-link">ABOUT</a>
+            <a href="sheet.html" class="nav-pill-btn">GET STARTED</a>
+        </div>
+    </nav>
+
+    <!-- Right-Edge Vertical Dot Scroll Rail -->
+    <aside class="scroll-rail" aria-label="Page sections">
+        <a href="#heroStage" class="rail-dot active" data-section="heroStage" title="Hero"></a>
+        <a href="#aboutSection" class="rail-dot" data-section="aboutSection" title="What We Do"></a>
+        <a href="#workspaceSection" class="rail-dot" data-section="workspaceSection" title="Wrapped"></a>
+    </aside>
+
+    <!-- Opening Hero Stage (inspired by 3D tilted showcase + glowing sphere) -->
+    <section id="heroStage" class="hero-stage" aria-label="Introduction">
+        <!-- Tilted 3D Showcase Card with Glowing Sphere -->
+        <div class="hero-showcase" id="heroShowcase" aria-hidden="true">
+            <div class="showcase-halftone"></div>
+            <div class="sphere-glow"></div>
+            <canvas id="asciiSphere" width="460" height="460"></canvas>
+            <div class="showcase-badge">00</div>
+        </div>
+
+        <!-- Foreground Condensed Display Typography -->
+        <header class="hero-foreground">
+            <h1 class="hero-display">
+                <span class="line line-1">SOLVE WITH</span>
+                <span class="line line-2">PRECISION</span>
             </h1>
-            <p class="hero-subtitle">Turn your Codeforces submissions, rating momentum, and topic coverage into actionable insights—uncover strengths, fix weak spots, and follow a structured practice roadmap.</p>
+            <p class="hero-subtitle">Adaptive Codeforces insights &amp; logic-building practice for competitive programmers.</p>
             <div class="hero-actions">
-                <a href="sheet.html" class="hero-cta-primary">Get Started</a>
-                <button type="button" class="hero-cta-secondary" onclick="tryDemoHero()">Try Demo &rarr;</button>
+                <a href="sheet.html" class="hero-cta-primary">GET STARTED</a>
+                <button type="button" class="hero-circle-btn" onclick="tryDemoHero()" title="Try Demo Wrapped">?</button>
             </div>
         </header>
 
-        <div class="hero-visual" aria-hidden="true">
-            <div class="sphere-glow"></div>
-            <canvas id="asciiSphere" width="440" height="440"></canvas>
-        </div>
+        <a href="#workspaceSection" class="hero-bottom-pill">
+            <span>&#9776;</span> EXPLORE WRAPPED
+        </a>
     </section>
 
     <!-- What We Do -->
-    <section class="info-strip reveal-on-scroll" aria-label="What we do">
+    <section id="aboutSection" class="info-strip reveal-on-scroll" aria-label="What we do">
         <article class="info-card">
             <div class="info-step">01 / WRAPPED</div>
-            <h3>Performance Breakdown</h3>
+            <h3>Story Insights</h3>
             <p>Analyze 30, 60, 90 days or your full career—peak focus hours, rating bands, mistake verdicts, and pending upsolves.</p>
         </article>
         <article class="info-card">
-            <div class="info-step">02 / PRACTICE &amp; DUEL</div>
-            <h3>Smart Recommendations</h3>
-            <p>Get unattempted problem picks tailored to your weak spots, compare 1v1 with friends, and export a 1080&times;1350 PNG poster.</p>
+            <div class="info-step">02 / PRACTICE ENGINE</div>
+            <h3>Adaptive Sheet</h3>
+            <p>Auto-synced with Codeforces every 45s. Surfaces unsolved attempts, weak-topic recovery, and untouched topics.</p>
         </article>
         <article class="info-card">
-            <div class="info-step">03 / ROADMAP</div>
-            <h3>Topic Mastery Tracker</h3>
-            <p>Track completion across all 31 Codeforces tags organized into 5 progressive tiers from Foundations to Specialized.</p>
+            <div class="info-step">03 / 1V1 &amp; POSTER</div>
+            <h3>Duel &amp; Share</h3>
+            <p>Compare head-to-head with any rival handle and export a rank-glowing 1080&times;1350 PNG Wrapped poster.</p>
         </article>
     </section>
 
-    <!-- Middle Portion: Wrapped & Roadmap Workspace -->
+    <!-- Middle Portion: Codeforces Wrapped (Direct Story Mode) -->
     <main id="workspaceSection" class="workspace-section reveal-on-scroll">
         <div class="workspace-heading">
-            <h2>Wrapped &amp; Topic Roadmap</h2>
-            <p>Switch between your interactive Wrapped summary and your full Topic Roadmap, then enter any Codeforces handle.</p>
+            <h2>Codeforces Wrapped</h2>
+            <p>Enter any handle to launch your interactive Story summary, rank glow, and 1v1 duel.</p>
         </div>
 
-        <div class="mode-switcher" role="tablist" aria-label="Experience mode">
-            <button type="button" id="wrappedAppBtn" class="mode-btn active" onclick="setAppMode('wrapped')">
-                <span class="mode-icon">&#10022;</span> Wrapped
-            </button>
-            <button type="button" id="roadmapAppBtn" class="mode-btn" onclick="setAppMode('roadmap')">
-                <span class="mode-icon">&#10003;</span> Roadmap
-            </button>
-        </div>
-
-    <div class="search-shell">
-        <div class="search-row">
-            <div class="input-wrap">
-                <input id="handle" placeholder="Your Codeforces handle" autocomplete="off" />
+        <div class="search-shell">
+            <div class="search-row">
+                <div class="input-wrap">
+                    <input id="handle" placeholder="Your Codeforces handle" autocomplete="off" />
+                </div>
+                <button id="goBtn" class="primary" onclick="getWrap()">Show my wrap</button>
             </div>
-            <button id="goBtn" class="primary" onclick="getWrap()">Show my wrap</button>
-        </div>
 
-        <div class="range-row">
-            <span>Period:</span>
-            <div class="segmented" id="rangeSeg">
-                <button type="button" data-days="30" class="active">30 days</button>
-                <button type="button" data-days="60">60 days</button>
-                <button type="button" data-days="90">90 days</button>
-                <button type="button" data-days="0">Full career</button>
-            </div>
-        </div>
-
-        <div id="duelBox" class="duel-box">
-            <div class="input-wrap">
-                <input id="rivalHandle" placeholder="Optional: Rival handle for 1v1 duel" autocomplete="off" />
-            </div>
-        </div>
-
-        <div class="search-footer">
-            <div class="demo-chips">
-                <span>Try:</span>
-                <button type="button" class="demo-chip" onclick="quickTry('tourist')">tourist</button>
-                <button type="button" class="demo-chip" onclick="quickTry('jiangly')">jiangly</button>
-                <button type="button" class="demo-chip" onclick="quickTry('ecnerwala')">ecnerwala</button>
-            </div>
-            <button type="button" id="duelToggle" class="duel-toggle" onclick="toggleDuel()">+ Compare with a
-                friend</button>
-        </div>
-    </div>
-
-    <div id="message" role="alert"></div>
-
-    <div id="loader">
-        <div id="loaderText" style="font-size:14px;color:var(--text);font-weight:600;">Fetching Codeforces profile &
-            submissions...</div>
-        <div class="pulse-bar"><span></span></div>
-        <div style="font-size:12.5px;color:var(--muted);">Crunching tags, rating bands, peak hours &amp; upsolves</div>
-    </div>
-
-    <section id="wrap">
-        <div class="topbar">
-            <div class="profile-pill">
-                <img id="avatarImg" class="avatar" alt="Avatar" src="" />
-                <div class="profile-meta">
-                    <strong id="profileHandle">-</strong>
-                    <span id="profileRank">-</span>
+            <div class="range-row">
+                <span>Period:</span>
+                <div class="segmented" id="rangeSeg">
+                    <button type="button" data-days="30" class="active">30 days</button>
+                    <button type="button" data-days="60">60 days</button>
+                    <button type="button" data-days="90">90 days</button>
+                    <button type="button" data-days="0">Full career</button>
                 </div>
             </div>
 
-            <div class="toolbar-actions">
-                <div class="segmented" role="tablist">
-                    <button id="storyModeBtn" class="active" onclick="setMode('story')">Story</button>
-                    <button id="bentoModeBtn" onclick="setMode('bento')">Dashboard</button>
+            <div id="duelBox" class="duel-box">
+                <div class="input-wrap">
+                    <input id="rivalHandle" placeholder="Optional: Rival handle for 1v1 duel" autocomplete="off" />
                 </div>
-                <button class="secondary" onclick="copyShareLink()" title="Copy shareable link">Share</button>
-                <button class="primary" onclick="downloadPoster()">Download PNG</button>
+            </div>
+
+            <div class="search-footer">
+                <div class="demo-chips">
+                    <span>Try:</span>
+                    <button type="button" class="demo-chip" onclick="quickTry('tourist')">tourist</button>
+                    <button type="button" class="demo-chip" onclick="quickTry('jiangly')">jiangly</button>
+                    <button type="button" class="demo-chip" onclick="quickTry('ecnerwala')">ecnerwala</button>
+                </div>
+                <button type="button" id="duelToggle" class="duel-toggle" onclick="toggleDuel()">+ Compare with a
+                    friend</button>
             </div>
         </div>
 
-        <div id="storyView">
-            <div id="storyDots" class="story-dots"></div>
-            <div id="cardWrap"></div>
-            <div class="controls">
-                <button id="prevBtn" class="secondary" onclick="changeCard(-1)">&larr; Previous</button>
-                <span id="progress" class="progress"></span>
-                <button id="nextBtn" class="secondary" onclick="changeCard(1)">Next &rarr;</button>
-            </div>
-            <div class="kbd-hint">Tip: Use &larr; / &rarr; arrow keys or swipe cards</div>
+        <div id="message" role="alert"></div>
+
+        <div id="loader">
+            <div id="loaderText" style="font-size:14px;color:var(--text);font-weight:600;">Fetching Codeforces profile &amp;
+                submissions...</div>
+            <div class="pulse-bar"><span></span></div>
+            <div style="font-size:12.5px;color:var(--muted);">Crunching tags, rating bands, peak hours &amp; upsolves</div>
         </div>
 
-        <div id="bentoView"></div>
-    </section>
+        <section id="wrap">
+            <div class="topbar">
+                <div class="profile-pill">
+                    <img id="avatarImg" class="avatar" alt="Avatar" src="" />
+                    <div class="profile-meta">
+                        <strong id="profileHandle">-</strong>
+                        <span id="profileRank">-</span>
+                    </div>
+                </div>
 
-    <section id="roadmapView"></section>
+                <div class="toolbar-actions">
+                    <button class="secondary" onclick="copyShareLink()" title="Copy shareable link">Share</button>
+                    <button class="primary" onclick="downloadPoster()">Download PNG</button>
+                </div>
+            </div>
+
+            <div id="storyView">
+                <div id="storyDots" class="story-dots"></div>
+                <div id="cardWrap"></div>
+                <div class="controls">
+                    <button id="prevBtn" class="secondary" onclick="changeCard(-1)">&larr; Previous</button>
+                    <span id="progress" class="progress"></span>
+                    <button id="nextBtn" class="secondary" onclick="changeCard(1)">Next &rarr;</button>
+                </div>
+                <div class="kbd-hint">Tip: Use &larr; / &rarr; arrow keys or swipe cards</div>
+            </div>
+        </section>
     </main>
 
     <footer class="site-footer">
-        Built for competitive programmers &middot; Powered by the Codeforces API
+        ProSolve &middot; Built for competitive programmers &middot; Powered by the Codeforces API
     </footer>
+
+    <!-- Three.js CDN (graceful fallback in hero.js if offline) -->
+    <script src="https://unpkg.com/three@0.160.0/build/three.min.js"></script>
 
     <!-- Scripts: order matters (all share one global scope) -->
     <script src="js/config.js"></script>
@@ -182,8 +201,6 @@
     <script src="js/cards.js"></script>
     <script src="js/render.js"></script>
     <script src="js/poster.js"></script>
-    <script src="js/roadmap_problems.js"></script>
-    <script src="js/roadmap.js"></script>
     <script src="js/hero.js"></script>
     <script src="js/main.js"></script>
 </body>

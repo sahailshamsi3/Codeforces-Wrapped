@@ -28,8 +28,10 @@
             <a href="index.html" class="back-link">&larr; Back to Home</a>
             <div class="sheet-brand">
                 <span class="sheet-brand-tag">PROSOLVE ENGINE</span>
-                <div class="sheet-progress-pill">
-                    <strong id="sheetOverallCount">0 done</strong>
+                <div class="sheet-autosync-pill" id="autoSyncPill" style="display:none;">
+                    <span class="sync-dot"></span>
+                    <span id="autoSyncText">Auto-sync in 45s</span>
+                    <button type="button" class="sync-now-btn" onclick="analyzeAndBuildSheet(true)">Sync now</button>
                 </div>
             </div>
         </div>
@@ -45,14 +47,16 @@
         <h1>Your Personalized Practice Sheet</h1>
         <p class="sheet-hero-sub">
             Enter your Codeforces handle. ProSolve analyzes your submissions, surfaces unsolved attempts and weak-topic
-            recovery sets (<code>rating &plusmn;200</code>), picks challenging problems in solved topics (<code>rating &plusmn;200</code>),
+            recovery sets (<code>rating &plusmn;200</code>), picks challenging problems in solved topics
+            (<code>rating &plusmn;200</code>),
             and introduces untouched topics (<code>rating &plusmn;100</code> &amp; below).
         </p>
 
         <div class="engine-search-card">
             <div class="engine-input-row">
                 <input id="sheetHandle" placeholder="Enter your Codeforces handle (e.g. tourist)" autocomplete="off" />
-                <button type="button" id="analyzeBtn" class="primary" onclick="analyzeAndBuildSheet()">Build My Sheet</button>
+                <button type="button" id="analyzeBtn" class="primary" onclick="analyzeAndBuildSheet()">Build My
+                    Sheet</button>
             </div>
             <div class="engine-footer-row">
                 <div class="demo-chips">

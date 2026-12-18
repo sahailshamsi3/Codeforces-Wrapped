@@ -8,14 +8,14 @@ const ALL_TAGS = [
 ];
 
 const RANK_THEMES = [
-    { match: "legendary grandmaster", accent: "#ff3b5c", accent2: "#f59e0b" },
-    { match: "grandmaster", accent: "#f87171", accent2: "#fb7185" },
-    { match: "master", accent: "#fb923c", accent2: "#fbbf24" },
-    { match: "candidate master", accent: "#c084fc", accent2: "#818cf8" },
-    { match: "expert", accent: "#60a5fa", accent2: "#38bdf8" },
+    { match: "legendary grandmaster", accent: "#ff3366", accent2: "#fbbf24" },
+    { match: "grandmaster", accent: "#ff4d6d", accent2: "#fb7185" },
+    { match: "master", accent: "#ff9f1c", accent2: "#ffd166" },
+    { match: "candidate master", accent: "#d946ef", accent2: "#8b5cf6" },
+    { match: "expert", accent: "#38bdf8", accent2: "#6366f1" },
     { match: "specialist", accent: "#2dd4bf", accent2: "#38bdf8" },
-    { match: "pupil", accent: "#4ade80", accent2: "#2dd4bf" },
-    { match: "newbie", accent: "#94a3b8", accent2: "#64748b" }
+    { match: "pupil", accent: "#22c55e", accent2: "#10b981" },
+    { match: "newbie", accent: "#e2e8f0", accent2: "#38bdf8" }
 ];
 
 // Shared state
@@ -35,8 +35,4 @@ const bundleCache = {};
 let recPools = { weak: [], level: [], explore: [] };
 let recPick = { weak: [], level: [], explore: [] };
 let recTab = "weak";
-
-// App mode: "wrapped" or "roadmap"
-let appMode = "wrapped";
-let lastBundle = null;
-let roadmapFilter = "all";
+let recPage = { weak: 0, level: 0, explore: 0 };

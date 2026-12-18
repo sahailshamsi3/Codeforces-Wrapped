@@ -24,7 +24,8 @@ function applyRankTheme(rankStr) {
     const found = RANK_THEMES.find(x => r.includes(x.match)) || { accent: "#38bdf8", accent2: "#818cf8" };
     document.documentElement.style.setProperty("--accent", found.accent);
     document.documentElement.style.setProperty("--accent-2", found.accent2);
-    document.documentElement.style.setProperty("--accent-soft", hexToRgba(found.accent, 0.16));
+    document.documentElement.style.setProperty("--accent-soft", hexToRgba(found.accent, 0.22));
+    document.documentElement.style.setProperty("--accent-glow", hexToRgba(found.accent, 0.45));
     return found.accent;
 }
 

@@ -35,7 +35,6 @@ async function getWrap() {
     $("goBtn").disabled = true;
     $("goBtn").textContent = "Loading...";
     $("wrap").style.display = "none";
-    $("roadmapView").style.display = "none";
     $("loader").style.display = "block";
 
     try {
@@ -53,23 +52,17 @@ async function getWrap() {
         }
 
         if (myRun !== runId) return;
-        lastBundle = main;
 
         const url = new URL(location.href);
         url.searchParams.set("handle", main.info.handle);
         url.searchParams.set("range", rangeDays);
-        url.searchParams.set("mode", appMode);
         history.replaceState(null, "", url);
-
-        if (appMode === "roadmap") {
-            renderRoadmap(main);
-            return;
-        }
 
         const ok = buildExperience(main, rival);
         if (!ok) return;
 
         // Background: build the practice plan and add the card when ready
+        recPage = { weak: 0, level: 0, explore: 0 };
         getRecommendations(main.subs, main.info).then(recs => {
             if (myRun !== runId || !recs || !cards.length) return;
             if (!Object.values(recs).some(a => a.length)) return;
@@ -96,6 +89,6 @@ async function getWrap() {
         $("loader").style.display = "none";
         $("loaderText").textContent = "Fetching Codeforces profile & submissions...";
         $("goBtn").disabled = false;
-        $("goBtn").textContent = appMode === "roadmap" ? "Show roadmap" : "Show my wrap";
+        $("goBtn").textContent = "Show my wrap";
     }
 }

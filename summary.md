@@ -38,6 +38,11 @@ This document summarizes everything built and updated in **ProSolve** so far.
   - **Explore Untouched Topics**: Picks problems in untouched topics within `currRating ± 100` plus foundational warmups below `currRating - 100`.
   - Includes a **Curated DB (5 Sections)** browser tab.
 
-### 5. Update-4 (In Progress) — Auto-Synced Sheet & Study/Focus Theme
-- Remove manual question-marking in the personalized practice sheet and auto-refresh from the Codeforces API every 45 seconds.
-- Refine the background and button palette into a calm, distraction-free **study & focus** theme.
+### 5. Update-4 — Auto-Synced Sheet & Study/Focus Theme
+- Removed manual question-marking in the personalized practice sheet; problem status is now driven strictly by Codeforces AC history with a live **45-second auto-refresh** (`Auto-sync in 45s` + `Sync now` button).
+- Updated the background (`#0b0f17`) and button/accent palette (`#34d399` sage-emerald + `#60a5fa` soft blue) for a calm, distraction-free **study & focus** vibe.
+
+### 6. Update-5 — Screenshot-Inspired Hero UI, Three.js, Direct Story Wrapped & Rank Glow
+- **Redesigned Opening UI/UX** (`index.html`, `hero.css`, `hero.js`): Added a minimalist top nav, condensed display typography (*"SOLVE WITH PRECISION"*), a tilted 3D showcase card housing the glowing ASCII sphere, a right-edge vertical scroll rail, and a **Three.js** 3D stardust particle canvas.
+- **Wrapped-Only Middle Section (Direct Story Mode)**: Removed the Roadmap switcher and Story/Dashboard toggle so Wrapped launches directly in Story Mode with smooth animations.
+- **Deterministic Recommendations & Rank Glow**: Replaced random recommendation shuffling with deterministic `Next 4` pagination (`recommendations.js`) and upgraded `RANK_THEMES` + `--accent-glow` (`config.js`, `utils.js`, `cards.css`) so every rank—including luminous silver-cyan for `newbie`—has a bright, engaging glow.
